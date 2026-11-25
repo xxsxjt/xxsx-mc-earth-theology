@@ -1,8 +1,8 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
-import com.xxsx.earthlore.api.Grade;
-import com.xxsx.earthlore.api.LoreApi;
-import com.xxsx.earthlore.study.LiteratureItem;
+import com.xxsx.earth.lore.api.Grade;
+import com.xxsx.earth.lore.api.LoreApi;
+import com.xxsx.earth.lore.study.LiteratureItem;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -64,9 +64,9 @@ public final class TheologyItems {
                                                double bodyHeal, double lungAirRestore,
                                                double fatigueReduction) {
         try {
-            Class<?> bodyClass = Class.forName("com.xxsx.earthhuman.HumanBodyStatus");
-            Class<?> statusClass = Class.forName("com.xxsx.earthhuman.HumanStatus");
-            Class<?> netClass = Class.forName("com.xxsx.earthhuman.HumanNetwork");
+            Class<?> bodyClass = Class.forName("com.xxsx.earth.human.HumanBodyStatus");
+            Class<?> statusClass = Class.forName("com.xxsx.earth.human.HumanStatus");
+            Class<?> netClass = Class.forName("com.xxsx.earth.human.HumanNetwork");
 
             java.lang.reflect.Method getBody = bodyClass.getMethod("get", Player.class);
             Object body = getBody.invoke(null, player);
@@ -1164,8 +1164,8 @@ public final class TheologyItems {
 
         public static ItemStack create(Identifier node, String authorName) {
             ItemStack stack = new ItemStack(EarthTheology.SCRIPTURE_SCROLL.get());
-            stack.set(com.xxsx.earthlore.registry.LoreContent.LORE_TEXT.get(),
-                    new com.xxsx.earthlore.data.LoreText(
+            stack.set(com.xxsx.earth.lore.registry.LoreContent.LORE_TEXT.get(),
+                    new com.xxsx.earth.lore.data.LoreText(
                             List.of(node),
                             TheologyLoreIntegration.DISCIPLINE_THE,
                             "earth_theology:scripture_scroll",

@@ -1,7 +1,7 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.google.common.collect.ImmutableSet;
-import com.xxsx.earththeology.client.EarthTheologyClient;
+import com.xxsx.earth.theology.client.EarthTheologyClient;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import java.util.EnumMap;
 import java.util.Set;

@@ -1,16 +1,16 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.xxsx.earthlore.api.Grade;
-import com.xxsx.earthlore.core.CarrierForms;
-import com.xxsx.earthlore.core.Gate;
-import com.xxsx.earthlore.core.GraphValidator;
-import com.xxsx.earthlore.core.NodeDef;
-import com.xxsx.earthlore.core.Prereq;
-import com.xxsx.earthlore.core.Reachability;
+import com.xxsx.earth.lore.api.Grade;
+import com.xxsx.earth.lore.core.CarrierForms;
+import com.xxsx.earth.lore.core.Gate;
+import com.xxsx.earth.lore.core.GraphValidator;
+import com.xxsx.earth.lore.core.NodeDef;
+import com.xxsx.earth.lore.core.Prereq;
+import com.xxsx.earth.lore.core.Reachability;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -66,7 +66,7 @@ class TheologyLoreIntegrationTest {
                 CarrierForms.resolve(decls, "earth_theology:blank_scroll", "earth_lore:the",
                         List.of("earth_theology:the/prayer")).orElseThrow());
         assertTrue(CarrierForms.resolve(decls, "earth_theology:blank_scroll", "earth_lore:mag",
-                List.of("fantasy_earth:mag/alchemy")).isEmpty());
+                List.of("earth_magic:mag/alchemy")).isEmpty());
     }
 
     @Test

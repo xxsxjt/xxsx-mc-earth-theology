@@ -1,9 +1,9 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.serialization.MapCodec;
-import com.xxsx.earthlore.api.Grade;
-import com.xxsx.earthlore.api.LoreApi;
-import com.xxsx.earthlore.api.StudyResult;
+import com.xxsx.earth.lore.api.Grade;
+import com.xxsx.earth.lore.api.LoreApi;
+import com.xxsx.earth.lore.api.StudyResult;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;

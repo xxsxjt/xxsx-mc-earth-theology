@@ -1,10 +1,10 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
-import com.xxsx.earthlore.api.ConditionProvider;
-import com.xxsx.earthlore.api.Grade;
-import com.xxsx.earthlore.api.GradeAccess;
-import com.xxsx.earthlore.api.LoreApi;
-import com.xxsx.earthlore.api.LoreLearnedEvent;
+import com.xxsx.earth.lore.api.ConditionProvider;
+import com.xxsx.earth.lore.api.Grade;
+import com.xxsx.earth.lore.api.GradeAccess;
+import com.xxsx.earth.lore.api.LoreApi;
+import com.xxsx.earth.lore.api.LoreLearnedEvent;
 import java.util.Optional;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;

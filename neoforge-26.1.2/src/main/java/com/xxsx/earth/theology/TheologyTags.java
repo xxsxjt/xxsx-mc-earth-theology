@@ -1,4 +1,4 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EntityTypeTags;

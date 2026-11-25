@@ -1,4 +1,4 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -291,7 +291,7 @@ public final class TheologyBlockEntities {
             TheologyBlocks.emitSacredParticles(level, worldPosition, 10, 8, 8);
             TheologyBlocks.emitSacredParticles(level, altar.pos(), 8, 6, 6);
 
-            if (ownerUuid != null && com.xxsx.earthlore.api.LoreApi.knows(ownerUuid, TheologyLoreIntegration.NODE_OFFERINGS)) {
+            if (ownerUuid != null && com.xxsx.earth.lore.api.LoreApi.knows(ownerUuid, TheologyLoreIntegration.NODE_OFFERINGS)) {
                 var ownerPlayer = level.getServer().getPlayerList().getPlayer(ownerUuid);
                 if (ownerPlayer != null) {
                     PietyAttachment piety = ownerPlayer.getData(EarthTheology.PIETY.get());

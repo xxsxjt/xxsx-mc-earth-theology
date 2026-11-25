@@ -1,4 +1,4 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.SynchedEntityData;

@@ -1,6 +1,6 @@
-package com.xxsx.earththeology.mixin;
+package com.xxsx.earth.theology.mixin;
 
-import com.xxsx.earththeology.TheologyEvents;
+import com.xxsx.earth.theology.TheologyEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.npc.villager.Villager;
 import org.spongepowered.asm.mixin.Mixin;

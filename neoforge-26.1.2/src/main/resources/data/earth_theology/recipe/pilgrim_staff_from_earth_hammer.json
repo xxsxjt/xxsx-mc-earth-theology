@@ -2,13 +2,13 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "earth_on_minecraft"
+      "modid": "earth_core"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    "earth_on_minecraft:war_hammer",
+    "earth_core:war_hammer",
     "minecraft:gold_ingot",
     "earth_theology:incense"
   ],

@@ -1,4 +1,4 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -207,7 +207,7 @@ public final class TheologyEvents {
             var prof = villager.getVillagerData().profession();
             if (prof.is(EarthTheology.PRIEST.getId())) {
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.INCENSE.get(), 2));
-                villager.spawnAtLocation(serverLevel, TheologyItems.HolyWaterItem.create(com.xxsx.earthlore.api.Grade.COMMON, 20));
+                villager.spawnAtLocation(serverLevel, TheologyItems.HolyWaterItem.create(com.xxsx.earth.lore.api.Grade.COMMON, 20));
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.PRAYER_CANDLE_ITEM.get(), 2));
             } else if (prof.is(EarthTheology.SCRIBE.getId())) {
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.BLANK_SCROLL.get(), 2));
@@ -364,9 +364,9 @@ public final class TheologyEvents {
                 if (!sp.getAbilities().instabuild) {
                     held.shrink(1);
                 }
-                var node = !com.xxsx.earthlore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_PRAYER)
+                var node = !com.xxsx.earth.lore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_PRAYER)
                         ? TheologyLoreIntegration.NODE_PRAYER
-                        : (!com.xxsx.earthlore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_SANCTUM)
+                        : (!com.xxsx.earth.lore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_SANCTUM)
                                 ? TheologyLoreIntegration.NODE_SANCTUM
                                 : TheologyLoreIntegration.NODE_SCRIPTURES);
                 ItemStack scroll = TheologyItems.ScriptureScrollItem.create(node, "Scribe");
@@ -537,7 +537,7 @@ public final class TheologyEvents {
                 offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(EarthTheology.FEAST_CALENDAR.get(), 1), 12, 10, 0.05F));
             }
             case 4 -> {
-                ItemStack hw = TheologyItems.HolyWaterItem.create(com.xxsx.earthlore.api.Grade.COMMON, 20);
+                ItemStack hw = TheologyItems.HolyWaterItem.create(com.xxsx.earth.lore.api.Grade.COMMON, 20);
                 hw.setCount(2);
                 offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), hw, 12, 15, 0.05F));
             }
@@ -557,7 +557,7 @@ public final class TheologyEvents {
             case 2 -> offers.add(new MerchantOffer(new ItemCost(Items.INK_SAC, 5), new ItemStack(Items.EMERALD, 1), 16, 5, 0.05F));
             case 3 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 6), new ItemStack(EarthTheology.SCRIPTURE_LECTERN_ITEM.get(), 1), 12, 10, 0.05F));
             case 4 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3), new ItemStack(EarthTheology.FEAST_CALENDAR.get(), 1), 12, 15, 0.05F));
-            case 5 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(com.xxsx.earthlore.registry.LoreContent.BLANK_NOTES.get(), 8), 12, 20, 0.05F));
+            case 5 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(com.xxsx.earth.lore.registry.LoreContent.BLANK_NOTES.get(), 8), 12, 20, 0.05F));
         }
     }
 }

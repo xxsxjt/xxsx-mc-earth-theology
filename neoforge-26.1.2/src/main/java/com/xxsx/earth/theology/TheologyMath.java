@@ -1,6 +1,6 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
-import com.xxsx.earthlore.api.Grade;
+import com.xxsx.earth.lore.api.Grade;
 
 /**
  * Pure numeric and rule calculations for Earth: Theology (18 册 §1–§9).

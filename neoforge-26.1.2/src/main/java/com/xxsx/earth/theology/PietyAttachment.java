@@ -1,4 +1,4 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

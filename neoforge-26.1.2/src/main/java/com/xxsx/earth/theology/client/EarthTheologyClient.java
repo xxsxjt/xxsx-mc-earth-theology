@@ -1,11 +1,11 @@
-package com.xxsx.earththeology.client;
+package com.xxsx.earth.theology.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.xxsx.earthlore.client.LoreTreeScreen;
-import com.xxsx.earththeology.EarthTheology;
-import com.xxsx.earththeology.PewSeatEntity;
-import com.xxsx.earththeology.TheologyLoreIntegration;
-import com.xxsx.earththeology.TheologyMath;
+import com.xxsx.earth.lore.client.LoreTreeScreen;
+import com.xxsx.earth.theology.EarthTheology;
+import com.xxsx.earth.theology.PewSeatEntity;
+import com.xxsx.earth.theology.TheologyLoreIntegration;
+import com.xxsx.earth.theology.TheologyMath;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;

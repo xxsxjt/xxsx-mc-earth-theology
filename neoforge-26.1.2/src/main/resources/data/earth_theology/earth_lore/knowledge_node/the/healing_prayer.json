@@ -8,7 +8,7 @@
     },
     {
       "any": [
-        "earth_on_minecraft:med/first_aid",
+        "earth_core:med/first_aid",
         "earth_theology:the/holy_water"
       ]
     }

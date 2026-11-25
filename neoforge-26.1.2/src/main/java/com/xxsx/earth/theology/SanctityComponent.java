@@ -1,8 +1,8 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.xxsx.earthlore.api.Grade;
+import com.xxsx.earth.lore.api.Grade;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;

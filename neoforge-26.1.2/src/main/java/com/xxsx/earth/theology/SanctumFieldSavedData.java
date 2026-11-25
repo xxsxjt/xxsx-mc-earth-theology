@@ -1,8 +1,8 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.xxsx.earthlore.api.LoreApi;
+import com.xxsx.earth.lore.api.LoreApi;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;

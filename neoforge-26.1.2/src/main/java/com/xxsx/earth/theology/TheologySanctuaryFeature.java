@@ -1,7 +1,7 @@
-package com.xxsx.earththeology;
+package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
-import com.xxsx.earthlore.api.Grade;
+import com.xxsx.earth.lore.api.Grade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
