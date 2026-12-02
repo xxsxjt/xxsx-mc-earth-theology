@@ -8,7 +8,7 @@
     },
     {
       "any": [
-        "earth_core:med/first_aid",
+        "earth_core:som/human_physiology_anchor",
         "earth_theology:the/holy_water"
       ]
     }
