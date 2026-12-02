@@ -4,7 +4,7 @@ license="AGPL-3.0-only"
 
 [[mods]]
 modId="earth_theology"
-version="0.1.0"
+version="0.2.0"
 displayName="地球：神学 (Earth: Theology)"
 description='''
 地球系列的神学学科：祷告、圣所、供奉、祝福、圣水、驱邪、治愈祷告、节庆历法、圣物、神殿、神职、启示、护佑、朝圣与神迹。
@@ -33,7 +33,14 @@ side="BOTH"
 [[dependencies.earth_theology]]
 modId="earth_lore"
 type="required"
-versionRange="[0.1.0,)"
+versionRange="[0.2.0,)"
 ordering="AFTER"
 side="BOTH"
 
+
+[[dependencies.earth_theology]]
+modId="earth_core"
+type="required"
+versionRange="[0.7.0,)"
+ordering="AFTER"
+side="BOTH"

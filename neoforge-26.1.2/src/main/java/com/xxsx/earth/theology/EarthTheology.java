@@ -297,6 +297,7 @@ public final class EarthTheology {
         PROFESSIONS.register(modBus);
         FEATURES.register(modBus);
         TABS.register(modBus);
+        TheologyEnergyBridge.register();
         TheologyLoreIntegration.register(modBus);
         TheologyEvents.register();
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
