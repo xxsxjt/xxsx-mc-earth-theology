@@ -1,22 +1,22 @@
 package com.xxsx.earth.theology;
 
 import com.xxsx.earth.core.api.v1.EarthCoreApi;
+import com.xxsx.earth.core.compat.PantheonRelationSpec;
 import com.xxsx.earth.core.energy.EnergyInteractionContext;
 import com.xxsx.earth.core.energy.EnergyRegistry;
 import com.xxsx.earth.core.energy.EnergyTransferResult;
 import com.xxsx.earth.core.energy.SimpleEnergyStorage;
-import org.junit.jupiter.api.Test;
-
 import java.util.Map;
 import java.util.Set;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TheologyEnergyBridgeTest {
-
     @Test
-    void faithNeverConvertsDirectlyToElectricityButLightningMiracleCanInduceCopperCoil() {
+    void registersFaithDomainAndRequiresLightningMiracleForCoilInduction() {
         TheologyEnergyBridge.register();
+
         assertTrue(EarthCoreApi.energies().findType(TheologyEnergyBridge.DEVOTION_FAITH_ID).isPresent());
         assertTrue(EarthCoreApi.substances().find(TheologyEnergyBridge.HOLY_WATER_SUBSTANCE_ID).isPresent());
 
@@ -37,5 +37,29 @@ class TheologyEnergyBridgeTest {
         assertTrue(induced.allowed());
         assertEquals(50, induced.sourceExtracted());
         assertEquals(75, induced.targetInserted());
+    }
+
+    @Test
+    void registersHolyWaterDissolutionAetherCompatAndPantheonRelations() {
+        TheologyEnergyBridge.register();
+
+        assertTrue(EarthCoreApi.itemSubstances().find("earth_theology:holy_water").orElseThrow().isWaterSoluble());
+        assertTrue(EarthCoreApi.itemSubstances().find("earth_theology:incense").orElseThrow().isWaterSoluble());
+        assertTrue(EarthCoreApi.itemSubstances().find("earth_theology:relic").orElseThrow().isWaterSoluble());
+        assertFalse(TheologyEnergyBridge.shouldPurifyInHolyWater(10));
+        assertTrue(TheologyEnergyBridge.shouldPurifyInHolyWater(20));
+
+        assertTrue(EarthCoreApi.thirdPartyCompat().find(TheologyEnergyBridge.COMPAT_AETHER_VALKYRIE_ID).isPresent());
+        assertFalse(EarthCoreApi.thirdPartyCompat().findByTargetMod("aether").isEmpty());
+
+        var daoRelation = EarthCoreApi.pantheons().find(TheologyEnergyBridge.RELATION_ORTHODOX_DAO_ID).orElseThrow();
+        assertEquals(PantheonRelationSpec.RelationType.TENSION, daoRelation.relationType());
+        assertTrue(daoRelation.canReconcileWith("ecumenical_synod_rite"));
+
+        var valkyrieRelations = EarthCoreApi.pantheons().findBetween(
+                TheologyEnergyBridge.PANTHEON_ORTHODOX_ID,
+                TheologyEnergyBridge.PANTHEON_AETHER_VALKYRIE_ID);
+        assertEquals(1, valkyrieRelations.size());
+        assertEquals(PantheonRelationSpec.RelationType.HARMONIOUS, valkyrieRelations.get(0).relationType());
     }
 }
