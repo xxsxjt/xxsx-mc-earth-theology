@@ -8,7 +8,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    "earth_core:war_hammer",
+    "earth_core:auriferous_quartz_vein",
     "minecraft:gold_ingot",
     "earth_theology:incense"
   ],
