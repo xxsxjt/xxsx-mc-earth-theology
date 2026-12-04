@@ -149,5 +149,7 @@
   "lore.earth_theology.the.miracles": "Miracles",
   "lore.earth_theology.the.miracles.desc": "Invoking miracles of revival, clear sky, and holy light within a thundering temple.",
   "lore.earth_theology.the.theology_mastery": "Theology Mastery",
-  "lore.earth_theology.the.theology_mastery.desc": "Culminating theological mastery, elevating consecrated holy water to heirloom grade."
+  "lore.earth_theology.the.theology_mastery.desc": "Culminating theological mastery, elevating consecrated holy water to heirloom grade.",
+  "theology.earth_theology.stage5.aether_resonance": "Valkyrie Sanctuary Resonance! Sky grace bestowed (+%s Piety)",
+  "theology.earth_theology.stage5.reconcile_rite": "Ecumenical Synod Rite complete! Sanctum harmonized with Heavenly Dao (+3 Piety)"
 }

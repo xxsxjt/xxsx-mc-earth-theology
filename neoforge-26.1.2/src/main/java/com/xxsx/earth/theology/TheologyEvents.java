@@ -13,6 +13,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -288,6 +290,15 @@ public final class TheologyEvents {
     private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         BlockPos pos = event.getPos();
         BlockState state = event.getLevel().getBlockState(pos);
+        if (state.is(EarthTheology.SHRINE_ALTAR.get()) && event.getEntity().isShiftKeyDown()) {
+            if (event.getLevel() instanceof ServerLevel sl && event.getEntity() instanceof ServerPlayer sp) {
+                if (TheologyStage5Compat.tryPerformShrineReconciliationRite(sl, sp, pos, event.getItemStack())) {
+                    event.setCancellationResult(InteractionResult.SUCCESS);
+                    event.setCanceled(true);
+                }
+            }
+            return;
+        }
         if (!state.is(Blocks.BELL) && !(state.getBlock() instanceof BellBlock)) {
             return;
         }
@@ -463,6 +474,7 @@ public final class TheologyEvents {
         if (player.tickCount % 80 != 0) {
             return;
         }
+        TheologyStage5Compat.pulseAetherSanctuaryResonance(serverLevel, player);
         AABB search = player.getBoundingBox().inflate(10.0D);
         List<Villager> priests = serverLevel.getEntitiesOfClass(Villager.class, search,
                 v -> v.isAlive() && v.getVillagerData().profession().is(EarthTheology.PRIEST.getId()));
@@ -557,7 +569,7 @@ public final class TheologyEvents {
             case 2 -> offers.add(new MerchantOffer(new ItemCost(Items.INK_SAC, 5), new ItemStack(Items.EMERALD, 1), 16, 5, 0.05F));
             case 3 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 6), new ItemStack(EarthTheology.SCRIPTURE_LECTERN_ITEM.get(), 1), 12, 10, 0.05F));
             case 4 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3), new ItemStack(EarthTheology.FEAST_CALENDAR.get(), 1), 12, 15, 0.05F));
-            case 5 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(com.xxsx.earth.lore.registry.LoreContent.BLANK_NOTES.get(), 8), 12, 20, 0.05F));
+            case 5 -> offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath("earth_lore", "blank_notes")).orElse(EarthTheology.BLANK_SCROLL.get()), 8), 12, 20, 0.05F));
         }
     }
 }

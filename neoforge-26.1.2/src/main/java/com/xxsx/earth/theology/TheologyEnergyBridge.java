@@ -32,6 +32,7 @@ public final class TheologyEnergyBridge {
     public static final String HOLY_WATER_SUBSTANCE_ID = "earth_theology:holy_water";
     public static final String LIGHTNING_MIRACLE_COIL_ID = "earth_theology:lightning_miracle_coil_induction";
     public static final String COMPAT_AETHER_VALKYRIE_ID = "earth_theology:compat_aether_valkyrie";
+    public static final String COMPAT_AETHER_II_VALKYRIE_ID = "earth_theology:compat_aether_ii_valkyrie";
     public static final String PANTHEON_ORTHODOX_ID = "earth_theology:orthodox_sanctum";
     public static final String PANTHEON_DAO_ID = "earth_xuanxue:heavenly_dao";
     public static final String PANTHEON_AETHER_VALKYRIE_ID = "aether:valkyrie_order";
@@ -147,6 +148,14 @@ public final class TheologyEnergyBridge {
                 "earth_theology",
                 "faith",
                 "compat.earth_theology.aether_valkyrie",
+                Set.of("valkyrie_faith_propagation", "sky_sanctum_blessing", "pantheon_bridge")
+        ));
+        EarthCoreApi.thirdPartyCompat().register(new ThirdPartyCompatSpec(
+                COMPAT_AETHER_II_VALKYRIE_ID,
+                "aether_ii",
+                "earth_theology",
+                "faith",
+                "compat.earth_theology.aether_ii_valkyrie",
                 Set.of("valkyrie_faith_propagation", "sky_sanctum_blessing", "pantheon_bridge")
         ));
 

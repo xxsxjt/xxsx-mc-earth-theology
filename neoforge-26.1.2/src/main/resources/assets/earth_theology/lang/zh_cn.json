@@ -149,5 +149,7 @@
   "lore.earth_theology.the.miracles": "神迹",
   "lore.earth_theology.the.miracles.desc": "在雷暴神殿中借圣物与虔诚祈请复苏、晴空与圣光神迹。",
   "lore.earth_theology.the.theology_mastery": "神学精研",
-  "lore.earth_theology.the.theology_mastery.desc": "融汇全部礼法与圣所奥义，使祝圣圣水臻至传世品阶。"
+  "lore.earth_theology.the.theology_mastery.desc": "融汇全部礼法与圣所奥义，使祝圣圣水臻至传世品阶。",
+  "theology.earth_theology.stage5.aether_resonance": "天境女武神圣域共鸣！降下云霄恩典（虔诚 +%s）",
+  "theology.earth_theology.stage5.reconcile_rite": "普世调和礼仪完成！正统圣域与玄天大道趋于谐振（虔诚 +3）"
 }
