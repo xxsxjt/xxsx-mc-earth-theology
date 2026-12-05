@@ -91,6 +91,20 @@ public final class TheologyEvents {
                                                         ctx.getSource(),
                                                         StringArgumentType.getString(ctx, "player"),
                                                         IntegerArgumentType.getInteger(ctx, "n")
+                                                ))))))
+                .then(Commands.literal("covenant")
+                        .then(Commands.argument("player", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), builder))
+                                .executes(ctx -> queryCovenant(ctx.getSource(), StringArgumentType.getString(ctx, "player")))
+                                .then(Commands.literal("set")
+                                        .then(Commands.argument("pantheon", StringArgumentType.word())
+                                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                                                        TheologyPantheonCatalog.all().stream().map(TheologyPantheonCatalog.PantheonProfile::shortKey).toList(),
+                                                        builder))
+                                                .executes(ctx -> setCovenant(
+                                                        ctx.getSource(),
+                                                        StringArgumentType.getString(ctx, "player"),
+                                                        StringArgumentType.getString(ctx, "pantheon")
                                                 )))))));
     }
 
@@ -115,6 +129,46 @@ public final class TheologyEvents {
         piety.setValue(n);
         target.setData(EarthTheology.PIETY.get(), piety);
         source.sendSuccess(() -> Component.translatable("theology.earth_theology.command.piety_set", target.getScoreboardName(), piety.value()), true);
+        return 1;
+    }
+
+    private static int queryCovenant(CommandSourceStack source, String playerName) {
+        ServerPlayer target = source.getServer().getPlayerList().getPlayerByName(playerName);
+        if (target == null) {
+            source.sendFailure(TheologyBlocks.failMsg("theology_no_player"));
+            return 0;
+        }
+        CovenantAttachment cov = target.getData(EarthTheology.COVENANT.get());
+        Component pName = TheologyPantheonCatalog.find(cov.activePantheonId())
+                .map(p -> (Component) Component.translatable(p.nameLangKey()))
+                .orElse(Component.literal(cov.activePantheonId()));
+        source.sendSuccess(() -> Component.translatable(
+                "theology.earth_theology.command.covenant",
+                target.getScoreboardName(), pName, cov.doctrinalTension(), cov.calamitiesConsecrated()
+        ), false);
+        return 1;
+    }
+
+    private static int setCovenant(CommandSourceStack source, String playerName, String pantheonKey) {
+        ServerPlayer target = source.getServer().getPlayerList().getPlayerByName(playerName);
+        if (target == null) {
+            source.sendFailure(TheologyBlocks.failMsg("theology_no_player"));
+            return 0;
+        }
+        var profileOpt = TheologyPantheonCatalog.find(pantheonKey);
+        if (profileOpt.isEmpty()) {
+            source.sendFailure(Component.translatable("theology.earth_theology.command.covenant_unknown", pantheonKey));
+            return 0;
+        }
+        CovenantAttachment cov = target.getData(EarthTheology.COVENANT.get());
+        cov.setActivePantheonId(profileOpt.get().id());
+        cov.clearTension();
+        target.setData(EarthTheology.COVENANT.get(), cov);
+        source.sendSuccess(() -> Component.translatable(
+                "theology.earth_theology.command.covenant_set",
+                target.getScoreboardName(),
+                Component.translatable(profileOpt.get().nameLangKey())
+        ), true);
         return 1;
     }
 
@@ -200,6 +254,9 @@ public final class TheologyEvents {
             return;
         }
         Entity killer = event.getSource().getEntity();
+        if (killer instanceof ServerPlayer spKiller) {
+            TheologyPantheonRuntime.onEnemySlain(serverLevel, spKiller, victim);
+        }
         boolean killedByPlayerOrUndead = killer instanceof Player || TheologyTags.isUndead(killer);
         boolean protectedVictim = victim instanceof Villager || victim instanceof Player || (victim instanceof TamableAnimal ta && ta.isTame());
         if (killedByPlayerOrUndead && protectedVictim) {
@@ -292,7 +349,8 @@ public final class TheologyEvents {
         BlockState state = event.getLevel().getBlockState(pos);
         if (state.is(EarthTheology.SHRINE_ALTAR.get()) && event.getEntity().isShiftKeyDown()) {
             if (event.getLevel() instanceof ServerLevel sl && event.getEntity() instanceof ServerPlayer sp) {
-                if (TheologyStage5Compat.tryPerformShrineReconciliationRite(sl, sp, pos, event.getItemStack())) {
+                if (TheologyStage5Compat.tryPerformShrineReconciliationRite(sl, sp, pos, event.getItemStack())
+                        || TheologyPantheonRuntime.tryShrineCovenantInteraction(sl, sp, pos, event.getItemStack())) {
                     event.setCancellationResult(InteractionResult.SUCCESS);
                     event.setCanceled(true);
                 }
@@ -475,6 +533,7 @@ public final class TheologyEvents {
             return;
         }
         TheologyStage5Compat.pulseAetherSanctuaryResonance(serverLevel, player);
+        TheologyPantheonRuntime.pulseMultiDimensionCovenantGrace(serverLevel, player);
         AABB search = player.getBoundingBox().inflate(10.0D);
         List<Villager> priests = serverLevel.getEntitiesOfClass(Villager.class, search,
                 v -> v.isAlive() && v.getVillagerData().profession().is(EarthTheology.PRIEST.getId()));

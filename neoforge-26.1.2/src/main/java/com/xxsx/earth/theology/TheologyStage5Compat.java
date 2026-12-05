@@ -138,6 +138,7 @@ public final class TheologyStage5Compat {
             held.shrink(1);
         }
         SanctumFieldSavedData.get(level).clearDesecrationAtAltar(level, altarPos);
+        TheologyPantheonRuntime.onEcumenicalReconciliationSucceeded(player);
         PietyAttachment piety = player.getData(EarthTheology.PIETY.get());
         piety.addPiety(3);
         player.setData(EarthTheology.PIETY.get(), piety);

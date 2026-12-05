@@ -109,6 +109,10 @@ public final class EarthTheology {
             ATTACHMENTS.register("piety", () -> AttachmentType.builder(PietyAttachment::new)
                     .serialize(PietyAttachment.CODEC).sync(PietyAttachment.SYNC_CODEC).copyOnDeath().build());
 
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CovenantAttachment>> COVENANT =
+            ATTACHMENTS.register("covenant", () -> AttachmentType.builder(CovenantAttachment::new)
+                    .serialize(CovenantAttachment.CODEC).sync(CovenantAttachment.SYNC_CODEC).copyOnDeath().build());
+
     // ---- Blocks (9) & BlockItems ----
     public static final DeferredBlock<TheologyBlocks.ShrineAltarBlock> SHRINE_ALTAR =
             BLOCKS.registerBlock("shrine_altar", TheologyBlocks.ShrineAltarBlock::new,

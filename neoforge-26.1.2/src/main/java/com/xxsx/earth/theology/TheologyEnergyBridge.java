@@ -178,6 +178,7 @@ public final class TheologyEnergyBridge {
                 1.15D,
                 Set.of("third_party_pantheon", "aether_compat", "devotion_synergy")
         ));
+        TheologyPantheonCatalog.registerDefaults();
     }
 
     public static boolean shouldPurifyInHolyWater(int holyPermille) {
