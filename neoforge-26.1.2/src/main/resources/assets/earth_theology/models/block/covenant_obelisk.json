@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "earth_theology:block/covenant_obelisk_top",
+    "bottom": "earth_theology:block/covenant_obelisk_top",
+    "side": "earth_theology:block/covenant_obelisk_side"
+  }
+}

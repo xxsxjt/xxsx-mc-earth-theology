@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AEA",
+    "ORO",
+    "AEA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:ender_pearl",
+    "O": "minecraft:crying_obsidian",
+    "R": "earth_theology:relic"
+  },
+  "result": {
+    "id": "earth_theology:rift_prism",
+    "count": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "discipline": "earth_lore:the",
+  "tier": 3,
+  "gate": "soft",
+  "requires": [
+    {
+      "all": "earth_theology:the/covenant_obelisk"
+    }
+  ],
+  "item_requires": [],
+  "unlocks": [
+    {
+      "item": "earth_theology:heresy_rift_anchor"
+    },
+    {
+      "item": "earth_theology:rift_prism"
+    }
+  ],
+  "literature": [
+    "notes",
+    "scripture"
+  ],
+  "teachers": [
+    "earth_theology:priest",
+    "minecraft:cleric"
+  ],
+  "research": {
+    "items": [
+      {
+        "ingredient": "minecraft:crying_obsidian",
+        "count": 2
+      }
+    ],
+    "ticks": 600
+  },
+  "fail_codes": [],
+  "name_key": "lore.earth_theology.the.heresy_rift_anchor",
+  "desc_key": "lore.earth_theology.the.heresy_rift_anchor.desc"
+}

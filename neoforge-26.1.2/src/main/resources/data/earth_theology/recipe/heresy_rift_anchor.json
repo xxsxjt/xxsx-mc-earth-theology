@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OEO",
+    "OWO",
+    "OOO"
+  ],
+  "key": {
+    "O": "minecraft:crying_obsidian",
+    "E": "minecraft:ender_eye",
+    "W": "earth_theology:ward_stone"
+  },
+  "result": {
+    "id": "earth_theology:heresy_rift_anchor",
+    "count": 1
+  }
+}

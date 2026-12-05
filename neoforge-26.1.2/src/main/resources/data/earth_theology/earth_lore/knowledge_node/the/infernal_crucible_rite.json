@@ -1,0 +1,36 @@
+{
+  "discipline": "earth_lore:the",
+  "tier": 3,
+  "gate": "soft",
+  "requires": [
+    {
+      "all": "earth_theology:the/covenant_obelisk"
+    }
+  ],
+  "item_requires": [],
+  "unlocks": [
+    {
+      "item": "earth_theology:crucible_brand"
+    }
+  ],
+  "literature": [
+    "notes",
+    "scripture"
+  ],
+  "teachers": [
+    "earth_theology:priest",
+    "minecraft:cleric"
+  ],
+  "research": {
+    "items": [
+      {
+        "ingredient": "minecraft:blaze_rod",
+        "count": 2
+      }
+    ],
+    "ticks": 600
+  },
+  "fail_codes": [],
+  "name_key": "lore.earth_theology.the.infernal_crucible_rite",
+  "desc_key": "lore.earth_theology.the.infernal_crucible_rite.desc"
+}

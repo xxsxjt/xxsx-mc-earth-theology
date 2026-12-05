@@ -159,6 +159,22 @@ public final class EarthTheology {
                     props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F).sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> WARD_STONE_ITEM = ITEMS.registerSimpleBlockItem(WARD_STONE);
 
+    // ---- Stage 7 Pantheon Ritual Blocks (3) ----
+    public static final DeferredBlock<TheologyPantheonBlocks.CovenantObeliskBlock> COVENANT_OBELISK =
+            BLOCKS.registerBlock("covenant_obelisk", TheologyPantheonBlocks.CovenantObeliskBlock::new,
+                    props -> props.mapColor(MapColor.GOLD).strength(4.5F, 1200.0F).sound(SoundType.STONE));
+    public static final DeferredItem<BlockItem> COVENANT_OBELISK_ITEM = ITEMS.registerSimpleBlockItem(COVENANT_OBELISK);
+
+    public static final DeferredBlock<TheologyPantheonBlocks.AbyssalTideBrazierBlock> ABYSSAL_TIDE_BRAZIER =
+            BLOCKS.registerBlock("abyssal_tide_brazier", TheologyPantheonBlocks.AbyssalTideBrazierBlock::new,
+                    props -> props.mapColor(MapColor.COLOR_CYAN).strength(4.0F, 600.0F).sound(SoundType.METAL));
+    public static final DeferredItem<BlockItem> ABYSSAL_TIDE_BRAZIER_ITEM = ITEMS.registerSimpleBlockItem(ABYSSAL_TIDE_BRAZIER);
+
+    public static final DeferredBlock<TheologyPantheonBlocks.HeresyRiftAnchorBlock> HERESY_RIFT_ANCHOR =
+            BLOCKS.registerBlock("heresy_rift_anchor", TheologyPantheonBlocks.HeresyRiftAnchorBlock::new,
+                    props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 1200.0F).sound(SoundType.STONE));
+    public static final DeferredItem<BlockItem> HERESY_RIFT_ANCHOR_ITEM = ITEMS.registerSimpleBlockItem(HERESY_RIFT_ANCHOR);
+
     // ---- BlockEntityTypes (6) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TheologyBlockEntities.ShrineAltarBlockEntity>> SHRINE_ALTAR_BE =
             BLOCK_ENTITY_TYPES.register("shrine_altar",
@@ -205,6 +221,20 @@ public final class EarthTheology {
             ITEMS.registerSimpleItem("incense", props -> props.stacksTo(64));
     public static final DeferredItem<TheologyItems.ScriptureScrollItem> SCRIPTURE_SCROLL =
             ITEMS.registerItem("scripture_scroll", TheologyItems.ScriptureScrollItem::new, props -> props.stacksTo(1));
+
+    // ---- Stage 7 Pantheon Relics (6) ----
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> GENESIS_TABLET =
+            ITEMS.registerItem("genesis_tablet", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.GENESIS_TABLET, props), props -> props.stacksTo(1));
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> FOG_LANTERN =
+            ITEMS.registerItem("fog_lantern", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.FOG_LANTERN, props), props -> props.stacksTo(1));
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> RIFT_PRISM =
+            ITEMS.registerItem("rift_prism", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.RIFT_PRISM, props), props -> props.stacksTo(1));
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> ABYSSAL_TRIDENT_CREST =
+            ITEMS.registerItem("abyssal_trident_crest", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.ABYSSAL_TRIDENT_CREST, props), props -> props.stacksTo(1));
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> CRUCIBLE_BRAND =
+            ITEMS.registerItem("crucible_brand", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.CRUCIBLE_BRAND, props), props -> props.stacksTo(1));
+    public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> END_POEM_CODEX =
+            ITEMS.registerItem("end_poem_codex", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.END_POEM_CODEX, props), props -> props.stacksTo(1));
 
     // ---- EntityType (seat) ----
     public static final DeferredHolder<EntityType<?>, EntityType<PewSeatEntity>> SEAT_ENTITY =
@@ -296,6 +326,15 @@ public final class EarthTheology {
                         output.accept(RELIQUARY_ITEM.get());
                         output.accept(TEMPLE_KEYSTONE_ITEM.get());
                         output.accept(WARD_STONE_ITEM.get());
+                        output.accept(COVENANT_OBELISK_ITEM.get());
+                        output.accept(ABYSSAL_TIDE_BRAZIER_ITEM.get());
+                        output.accept(HERESY_RIFT_ANCHOR_ITEM.get());
+                        output.accept(GENESIS_TABLET.get());
+                        output.accept(FOG_LANTERN.get());
+                        output.accept(RIFT_PRISM.get());
+                        output.accept(ABYSSAL_TRIDENT_CREST.get());
+                        output.accept(CRUCIBLE_BRAND.get());
+                        output.accept(END_POEM_CODEX.get());
                     })
                     .build());
 

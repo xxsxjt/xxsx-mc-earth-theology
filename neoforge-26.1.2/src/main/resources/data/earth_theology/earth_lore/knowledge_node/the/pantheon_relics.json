@@ -1,0 +1,39 @@
+{
+  "discipline": "earth_lore:the",
+  "tier": 4,
+  "gate": "soft",
+  "requires": [
+    {
+      "all": "earth_theology:the/covenant_obelisk"
+    }
+  ],
+  "item_requires": [],
+  "unlocks": [
+    {
+      "item": "earth_theology:genesis_tablet"
+    },
+    {
+      "item": "earth_theology:fog_lantern"
+    }
+  ],
+  "literature": [
+    "notes",
+    "scripture"
+  ],
+  "teachers": [
+    "earth_theology:priest",
+    "minecraft:cleric"
+  ],
+  "research": {
+    "items": [
+      {
+        "ingredient": "minecraft:golden_apple",
+        "count": 2
+      }
+    ],
+    "ticks": 600
+  },
+  "fail_codes": [],
+  "name_key": "lore.earth_theology.the.pantheon_relics",
+  "desc_key": "lore.earth_theology.the.pantheon_relics.desc"
+}

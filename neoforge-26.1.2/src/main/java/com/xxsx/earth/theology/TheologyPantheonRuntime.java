@@ -270,4 +270,16 @@ public final class TheologyPantheonRuntime {
         }
         return false;
     }
+
+    public static boolean summonAbyssalSovereignAt(
+            ServerLevel level,
+            ServerPlayer player,
+            BlockPos pos,
+            ItemStack offering
+    ) {
+        if (!hasWaterNearby(level, pos, 8) && !level.isRainingAt(pos.above())) {
+            return false;
+        }
+        return trySummonAbyssalSovereign(level, player, pos, offering);
+    }
 }

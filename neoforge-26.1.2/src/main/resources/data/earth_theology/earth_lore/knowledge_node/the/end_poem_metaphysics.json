@@ -1,0 +1,36 @@
+{
+  "discipline": "earth_lore:the",
+  "tier": 5,
+  "gate": "soft",
+  "requires": [
+    {
+      "all": "earth_theology:the/pantheon_relics"
+    }
+  ],
+  "item_requires": [],
+  "unlocks": [
+    {
+      "item": "earth_theology:end_poem_codex"
+    }
+  ],
+  "literature": [
+    "notes",
+    "scripture"
+  ],
+  "teachers": [
+    "earth_theology:priest",
+    "minecraft:cleric"
+  ],
+  "research": {
+    "items": [
+      {
+        "ingredient": "minecraft:ender_pearl",
+        "count": 2
+      }
+    ],
+    "ticks": 600
+  },
+  "fail_codes": [],
+  "name_key": "lore.earth_theology.the.end_poem_metaphysics",
+  "desc_key": "lore.earth_theology.the.end_poem_metaphysics.desc"
+}

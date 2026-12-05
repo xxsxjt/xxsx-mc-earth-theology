@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "TLT",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:soul_torch",
+    "T": "minecraft:redstone_torch",
+    "L": "minecraft:lantern",
+    "R": "earth_theology:relic"
+  },
+  "result": {
+    "id": "earth_theology:fog_lantern",
+    "count": 1
+  }
+}

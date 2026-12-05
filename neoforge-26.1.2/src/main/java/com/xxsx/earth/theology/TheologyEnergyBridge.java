@@ -1,6 +1,8 @@
 package com.xxsx.earth.theology;
 
 import com.xxsx.earth.core.api.v1.EarthCoreApi;
+import com.xxsx.earth.core.sociology.CivicDecreeSpec;
+import com.xxsx.earth.core.sociology.CivicGuildSpec;
 import com.xxsx.earth.core.compat.PantheonRelationSpec;
 import com.xxsx.earth.core.compat.ThirdPartyCompatSpec;
 import com.xxsx.earth.core.energy.ContextualEnergyInteraction;
@@ -177,6 +179,25 @@ public final class TheologyEnergyBridge {
                 "valkyrie_covenant_blessing",
                 1.15D,
                 Set.of("third_party_pantheon", "aether_compat", "devotion_synergy")
+        ));
+
+        // Stage 7 Sociology SPI Bridge: Sanctuary Conclave Guild & Ecumenical Accord Decree
+        EarthCoreApi.sociology().registerGuild(new CivicGuildSpec(
+                "earth_theology:sanctuary_conclave",
+                "earth_theology",
+                "Sanctuary Conclave",
+                "THE",
+                1.15,
+                "Ecumenical priestly order harmonizing settlement shrines, piety, and cross-pantheon sanctuaries"
+        ));
+        EarthCoreApi.sociology().registerDecree(new CivicDecreeSpec(
+                "earth_theology:ecumenical_sanctuary_accord",
+                "earth_theology",
+                "Ecumenical Sanctuary Accord",
+                1.12,
+                1.18,
+                15,
+                "Civic sanctuary charter easing doctrinal tension and strengthening regional ward protection"
         ));
         TheologyPantheonCatalog.registerDefaults();
     }

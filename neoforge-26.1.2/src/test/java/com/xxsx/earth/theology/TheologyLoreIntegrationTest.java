@@ -33,15 +33,15 @@ class TheologyLoreIntegrationTest {
     @Test
     void allSeventeenTheologyNodesValidateAndAreReachableStandalone() throws IOException {
         List<NodeDef> nodes = loadTheologyNodes();
-        assertEquals(17, nodes.size(), "Expected 17 K-THE nodes");
+        assertEquals(23, nodes.size(), "Expected 23 K-THE nodes (17 core + 6 Stage 7 pantheon nodes)");
 
         GraphValidator.Result validated = GraphValidator.validate(nodes, DISCIPLINES, STANDALONE_DEPS);
         assertTrue(validated.rejected().isEmpty(), () -> "Rejected nodes: " + validated.rejected());
-        assertEquals(17, validated.accepted().size());
+        assertEquals(23, validated.accepted().size());
 
         Reachability.Report reach = Reachability.compute(validated.accepted());
         assertTrue(reach.unreachable().isEmpty(), () -> "Unreachable nodes: " + reach.unreachable());
-        assertEquals(17, reach.learnable().size());
+        assertEquals(23, reach.learnable().size());
         assertEquals(2, reach.altUsed(), "K-THE-08 and K-THE-13 should use their self-taught theology fallbacks standalone");
     }
 

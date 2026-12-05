@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PNP",
+    "PCP",
+    "III"
+  ],
+  "key": {
+    "P": "minecraft:prismarine",
+    "N": "minecraft:nautilus_shell",
+    "C": "earth_theology:censer",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "earth_theology:abyssal_tide_brazier",
+    "count": 1
+  }
+}

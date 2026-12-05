@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "QSQ",
+    "BBB"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "Q": "minecraft:quartz_block",
+    "S": "earth_theology:shrine_altar",
+    "B": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "earth_theology:covenant_obelisk",
+    "count": 1
+  }
+}
