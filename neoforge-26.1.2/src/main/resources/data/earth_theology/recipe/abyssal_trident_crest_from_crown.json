@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PCP",
+    " G "
+  ],
+  "key": {
+    "P": "minecraft:prismarine_shard",
+    "C": "earth_theology:abyssal_crown_shard",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "earth_theology:abyssal_trident_crest",
+    "count": 1
+  }
+}

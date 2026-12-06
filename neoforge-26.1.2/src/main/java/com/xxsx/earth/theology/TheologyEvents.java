@@ -178,6 +178,14 @@ public final class TheologyEvents {
         if (dmg <= 0.0F) {
             return;
         }
+        if (victim.level() instanceof ServerLevel sl) {
+            ServerPlayer attackerSp = event.getSource().getEntity() instanceof ServerPlayer sp ? sp : null;
+            float adjusted = AbyssalBossLoop.applySovereignCombatRules(sl, victim, attackerSp, dmg);
+            if (adjusted != dmg) {
+                dmg = adjusted;
+                event.setNewDamage(dmg);
+            }
+        }
         // T-BLESS-01 blessed effect: incoming damage -10%
         if (victim.hasEffect(EarthTheology.BLESSED)) {
             dmg *= 0.90F;

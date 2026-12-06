@@ -176,6 +176,10 @@ public final class TheologyPantheonRuntime {
                     consecration.relicSites()
             );
             victim.spawnAtLocation(level, relic);
+            if (isSovereign) {
+                int shardCount = AbyssalBossLoop.computeCrownShardDrops(true, 1);
+                victim.spawnAtLocation(level, new ItemStack(EarthTheology.ABYSSAL_CROWN_SHARD.get(), shardCount));
+            }
             killer.addEffect(new MobEffectInstance(EarthTheology.BLESSED, 1200, 1, false, true, true));
             killer.addEffect(new MobEffectInstance(EarthTheology.SERENITY, 1200, 0, false, true, true));
             level.playSound(null, victim.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.9F, 1.05F);

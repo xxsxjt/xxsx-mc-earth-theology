@@ -35,7 +35,8 @@ public final class TheologySanctuaryFeature extends Feature<NoneFeatureConfigura
 
     public enum Kind {
         WAYSIDE_SHRINE("wayside_shrine", 4, false),
-        MONASTERY_SANCTUARY("monastery_sanctuary", 5, true);
+        MONASTERY_SANCTUARY("monastery_sanctuary", 5, true),
+        COASTAL_TIDE_SHRINE("coastal_tide_shrine", 3, false);
 
         private final String id;
         private final int radius;
@@ -75,7 +76,9 @@ public final class TheologySanctuaryFeature extends Feature<NoneFeatureConfigura
             return false;
         }
         RandomSource random = context.random();
-        if (kind.monastery()) {
+        if (kind == Kind.COASTAL_TIDE_SHRINE) {
+            buildCoastalTideShrine(level, base, random);
+        } else if (kind.monastery()) {
             buildMonasterySanctuary(level, base, random);
         } else {
             buildWaysideShrine(level, base, random);
@@ -397,5 +400,30 @@ public final class TheologySanctuaryFeature extends Feature<NoneFeatureConfigura
                 barrel.setItem(4, TheologyItems.ScriptureScrollItem.create(TheologyLoreIntegration.NODE_SCRIPTURES, "Abbot"));
             }
         }
+    }
+
+    private static void buildCoastalTideShrine(WorldGenLevel level, BlockPos center, RandomSource random) {
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                BlockPos floor = center.offset(dx, -1, dz);
+                level.setBlock(floor, (Math.abs(dx) == 3 || Math.abs(dz) == 3)
+                        ? Blocks.PRISMARINE_BRICKS.defaultBlockState()
+                        : Blocks.POLISHED_DEEPSLATE.defaultBlockState(), FLAGS);
+                for (int dy = 0; dy <= 4; dy++) {
+                    level.setBlock(center.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), FLAGS);
+                }
+            }
+        }
+        for (int sx : new int[]{-3, 3}) {
+            for (int sz : new int[]{-3, 3}) {
+                for (int dy = 0; dy <= 3; dy++) {
+                    level.setBlock(center.offset(sx, dy, sz), Blocks.PRISMARINE_BRICKS.defaultBlockState(), FLAGS);
+                }
+                level.setBlock(center.offset(sx, 4, sz), Blocks.SEA_LANTERN.defaultBlockState(), FLAGS);
+            }
+        }
+        level.setBlock(center, EarthTheology.ABYSSAL_TIDE_BRAZIER.get().defaultBlockState(), FLAGS);
+        level.setBlock(center.offset(0, 0, -2), EarthTheology.COVENANT_OBELISK.get().defaultBlockState(), FLAGS);
+        placeSanctuaryChest(level, center.offset(2, 0, 0), random, false);
     }
 }

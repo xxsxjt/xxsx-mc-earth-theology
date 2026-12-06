@@ -206,5 +206,11 @@
   "lore.earth_theology.the.infernal_crucible_rite": "Infernal Crucible Rites",
   "lore.earth_theology.the.infernal_crucible_rite.desc": "Endurance liturgy forged against Nether blazes, bastions, and Wither calamity.",
   "lore.earth_theology.the.end_poem_metaphysics": "End Poem Dream Metaphysics",
-  "lore.earth_theology.the.end_poem_metaphysics.desc": "Transcendent contemplation of the twin voices beyond the End Portal."
+  "lore.earth_theology.the.end_poem_metaphysics.desc": "Transcendent contemplation of the twin voices beyond the End Portal.",
+  "item.earth_theology.abyssal_crown_shard": "Abyssal Crown Shard",
+  "item.earth_theology.sanctified_sea_chalice": "Sanctified Sea Chalice",
+  "theology.earth_theology.boss.tide_armor_broken": "Abyssal Tide Armor shattered! Sovereign takes +55% damage for 12s!",
+  "theology.earth_theology.boss.tide_armor_hint": "Abyssal Tide Armor resists mundane blows! Break it with Holy Water, Blessed strikes, Pilgrim Staff, or Pantheon Relics!",
+  "theology.earth_theology.chalice.need_piety": "Requires %s Piety to invoke the Sanctified Sea Chalice.",
+  "theology.earth_theology.chalice.activated": "Sanctified Sea Chalice cleansed curses and blessed nearby allies!"
 }

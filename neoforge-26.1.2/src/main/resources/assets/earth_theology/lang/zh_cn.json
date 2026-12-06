@@ -206,5 +206,11 @@
   "lore.earth_theology.the.infernal_crucible_rite": "地狱熔炉试炼礼",
   "lore.earth_theology.the.infernal_crucible_rite.desc": "在下界烈焰与凋灵灾厄中淬炼不屈意志的炼狱神学。",
   "lore.earth_theology.the.end_poem_metaphysics": "终末之诗梦境形上学",
-  "lore.earth_theology.the.end_poem_metaphysics.desc": "参悟末地传送门彼端双声对话的终极宇宙神学。"
+  "lore.earth_theology.the.end_poem_metaphysics.desc": "参悟末地传送门彼端双声对话的终极宇宙神学。",
+  "item.earth_theology.abyssal_crown_shard": "深渊王冠碎片",
+  "item.earth_theology.sanctified_sea_chalice": "祝圣沧海圣杯",
+  "theology.earth_theology.boss.tide_armor_broken": "深渊潮甲已被圣力击碎！深渊溺尸王在 12 秒内承受 +55% 伤害！",
+  "theology.earth_theology.boss.tide_armor_hint": "深渊潮甲抵消了部分常规伤害！请用圣水、受祝状态攻击、朝圣杖或神系圣物破除潮甲！",
+  "theology.earth_theology.chalice.need_piety": "催动祝圣沧海圣杯需要至少 %s 点虔诚。",
+  "theology.earth_theology.chalice.activated": "祝圣沧海圣杯驱散了负面诅咒，并为周围同伴降下沧海祝福！"
 }

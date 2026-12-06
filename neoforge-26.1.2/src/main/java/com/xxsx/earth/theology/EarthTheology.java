@@ -74,6 +74,9 @@ public final class EarthTheology {
     public static final DeferredHolder<Feature<?>, TheologySanctuaryFeature> WAYSIDE_SHRINE_FEATURE =
             FEATURES.register("wayside_shrine", () -> new TheologySanctuaryFeature(
                     NoneFeatureConfiguration.CODEC, TheologySanctuaryFeature.Kind.WAYSIDE_SHRINE));
+    public static final DeferredHolder<Feature<?>, TheologySanctuaryFeature> COASTAL_TIDE_SHRINE_FEATURE =
+            FEATURES.register("coastal_tide_shrine", () -> new TheologySanctuaryFeature(
+                    NoneFeatureConfiguration.CODEC, TheologySanctuaryFeature.Kind.COASTAL_TIDE_SHRINE));
     public static final DeferredHolder<Feature<?>, TheologySanctuaryFeature> MONASTERY_SANCTUARY_FEATURE =
             FEATURES.register("monastery_sanctuary", () -> new TheologySanctuaryFeature(
                     NoneFeatureConfiguration.CODEC, TheologySanctuaryFeature.Kind.MONASTERY_SANCTUARY));
@@ -223,6 +226,10 @@ public final class EarthTheology {
             ITEMS.registerItem("scripture_scroll", TheologyItems.ScriptureScrollItem::new, props -> props.stacksTo(1));
 
     // ---- Stage 7 Pantheon Relics (6) ----
+    public static final DeferredItem<Item> ABYSSAL_CROWN_SHARD =
+            ITEMS.registerSimpleItem("abyssal_crown_shard", props -> props.stacksTo(16));
+    public static final DeferredItem<AbyssalBossLoop.SanctifiedSeaChaliceItem> SANCTIFIED_SEA_CHALICE =
+            ITEMS.registerItem("sanctified_sea_chalice", AbyssalBossLoop.SanctifiedSeaChaliceItem::new, props -> props.stacksTo(1));
     public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> GENESIS_TABLET =
             ITEMS.registerItem("genesis_tablet", props -> new PantheonRelicItems.PantheonRelicItem(PantheonRelicItems.PantheonRelicKind.GENESIS_TABLET, props), props -> props.stacksTo(1));
     public static final DeferredItem<PantheonRelicItems.PantheonRelicItem> FOG_LANTERN =
@@ -335,6 +342,8 @@ public final class EarthTheology {
                         output.accept(ABYSSAL_TRIDENT_CREST.get());
                         output.accept(CRUCIBLE_BRAND.get());
                         output.accept(END_POEM_CODEX.get());
+                        output.accept(ABYSSAL_CROWN_SHARD.get());
+                        output.accept(SANCTIFIED_SEA_CHALICE.get());
                     })
                     .build());
 
