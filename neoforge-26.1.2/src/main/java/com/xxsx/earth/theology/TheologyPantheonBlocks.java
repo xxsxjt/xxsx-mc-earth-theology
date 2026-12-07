@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -26,17 +27,65 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Stage 7 physical 6-Pantheon ritual blocks for Earth: Theology v0.4.0.
+ * Stage 9 physical 6-Pantheon ritual altars for Earth: Theology v0.6.0.
+ * All 7 sacred relics are consecrated via offering + Piety rituals rather than wooden 3x3 crafting tables.
  */
 public final class TheologyPantheonBlocks {
+
+    public static final int PULSE_PIETY_COST = 5;
+
     private TheologyPantheonBlocks() {}
 
-    /**
-     * Covenant Obelisk: right-click cycles & swears any of the 6 MC-native pantheons in-world;
-     * sneak-right-click performs Ecumenical Reconciliation clearing doctrinal tension.
-     */
+    private static boolean tryConsecrate(ServerLevel sl, ServerPlayer sp, BlockPos pos,
+                                         ItemStack offering, int pietyCost, Item relic, String msgKey) {
+        PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
+        if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), pietyCost)) {
+            sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", pietyCost, piety.value())
+                    .withStyle(ChatFormatting.RED));
+            return false;
+        }
+        piety.addPiety(-pietyCost);
+        sp.setData(EarthTheology.PIETY.get(), piety);
+        if (!sp.getAbilities().instabuild) {
+            offering.shrink(1);
+        }
+        ItemStack out = new ItemStack(relic, 1);
+        if (!sp.getInventory().add(out)) {
+            sp.drop(out, false);
+        }
+        sl.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 0.9F, 1.1F);
+        TheologyBlocks.emitSacredParticles(sl, pos, 22, 16, 18);
+        sp.sendOverlayMessage(Component.translatable(msgKey, pietyCost).withStyle(ChatFormatting.GOLD));
+        return true;
+    }
+
     public static final class CovenantObeliskBlock extends Block {
         public CovenantObeliskBlock(Properties props) { super(props); }
+
+        @Override
+        protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+            if (level.isClientSide() || !(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(Items.BOOK)) {
+                tryConsecrate(sl, sp, pos, stack, 35, EarthTheology.GENESIS_TABLET.get(), "message.earth_theology.consecrated_genesis_tablet");
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(Items.SOUL_LANTERN)) {
+                tryConsecrate(sl, sp, pos, stack, 35, EarthTheology.FOG_LANTERN.get(), "message.earth_theology.consecrated_fog_lantern");
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(Items.BLAZE_ROD)) {
+                tryConsecrate(sl, sp, pos, stack, 40, EarthTheology.CRUCIBLE_BRAND.get(), "message.earth_theology.consecrated_crucible_brand");
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(Items.ENDER_PEARL)) {
+                tryConsecrate(sl, sp, pos, stack, 45, EarthTheology.END_POEM_CODEX.get(), "message.earth_theology.consecrated_end_poem_codex");
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -54,7 +103,6 @@ public final class TheologyPantheonBlocks {
                         .withStyle(ChatFormatting.AQUA));
                 return InteractionResult.SUCCESS;
             }
-
             List<TheologyPantheonCatalog.PantheonProfile> list = new ArrayList<>(TheologyPantheonCatalog.all());
             int curIdx = 0;
             for (int i = 0; i < list.size(); i++) {
@@ -86,10 +134,6 @@ public final class TheologyPantheonBlocks {
         }
     }
 
-    /**
-     * Abyssal Tide Brazier: triggers the Drowned Sovereign Trial near water/rain with
-     * Heart of the Sea, Nautilus Shell, or Trident; bare-hand grants oceanic grace.
-     */
     public static final class AbyssalTideBrazierBlock extends Block {
         public AbyssalTideBrazierBlock(Properties props) { super(props); }
 
@@ -97,6 +141,14 @@ public final class TheologyPantheonBlocks {
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
             if (level.isClientSide() || !(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(EarthTheology.ABYSSAL_CROWN_SHARD.get())) {
+                if (sp.isShiftKeyDown()) {
+                    tryConsecrate(sl, sp, pos, stack, 50, EarthTheology.ABYSSAL_TRIDENT_CREST.get(), "message.earth_theology.consecrated_trident_crest");
+                } else {
+                    tryConsecrate(sl, sp, pos, stack, 40, EarthTheology.SANCTIFIED_SEA_CHALICE.get(), "message.earth_theology.consecrated_sea_chalice");
+                }
                 return InteractionResult.SUCCESS;
             }
             if (stack.is(Items.HEART_OF_THE_SEA) || stack.is(Items.NAUTILUS_SHELL) || stack.is(Items.TRIDENT)) {
@@ -120,6 +172,14 @@ public final class TheologyPantheonBlocks {
             if (level.isClientSide() || !(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
                 return InteractionResult.SUCCESS;
             }
+            PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
+            if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), PULSE_PIETY_COST)) {
+                sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", PULSE_PIETY_COST, piety.value())
+                        .withStyle(ChatFormatting.RED));
+                return InteractionResult.CONSUME;
+            }
+            piety.addPiety(-PULSE_PIETY_COST);
+            sp.setData(EarthTheology.PIETY.get(), piety);
             sp.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 600, 0, false, true, true));
             sp.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0, false, true, true));
             sl.playSound(null, pos, SoundEvents.CONDUIT_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.15F);
@@ -130,10 +190,6 @@ public final class TheologyPantheonBlocks {
         }
     }
 
-    /**
-     * Heresy Rift Anchor: channels forbidden Glitch Heresy / Liminal Folklore devotion with
-     * Crying Obsidian, Ender Eye, or Nether Star; bare-hand emits a rift ward pulse.
-     */
     public static final class HeresyRiftAnchorBlock extends Block {
         public HeresyRiftAnchorBlock(Properties props) { super(props); }
 
@@ -141,6 +197,10 @@ public final class TheologyPantheonBlocks {
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
             if (level.isClientSide() || !(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+                return InteractionResult.SUCCESS;
+            }
+            if (stack.is(Items.AMETHYST_SHARD)) {
+                tryConsecrate(sl, sp, pos, stack, 40, EarthTheology.RIFT_PRISM.get(), "message.earth_theology.consecrated_rift_prism");
                 return InteractionResult.SUCCESS;
             }
             if (stack.is(Items.CRYING_OBSIDIAN) || stack.is(Items.ENDER_EYE) || stack.is(Items.NETHER_STAR)) {
@@ -171,6 +231,14 @@ public final class TheologyPantheonBlocks {
             if (level.isClientSide() || !(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
                 return InteractionResult.SUCCESS;
             }
+            PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
+            if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), PULSE_PIETY_COST)) {
+                sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", PULSE_PIETY_COST, piety.value())
+                        .withStyle(ChatFormatting.RED));
+                return InteractionResult.CONSUME;
+            }
+            piety.addPiety(-PULSE_PIETY_COST);
+            sp.setData(EarthTheology.PIETY.get(), piety);
             List<LivingEntity> hostiles = sl.getEntitiesOfClass(
                     LivingEntity.class, new AABB(pos).inflate(8.0D), e -> e.isAlive() && e instanceof Enemy);
             int affected = 0;

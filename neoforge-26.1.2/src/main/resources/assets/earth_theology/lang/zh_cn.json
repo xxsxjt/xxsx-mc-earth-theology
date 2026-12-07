@@ -212,5 +212,13 @@
   "theology.earth_theology.boss.tide_armor_broken": "深渊潮甲已被圣力击碎！深渊溺尸王在 12 秒内承受 +55% 伤害！",
   "theology.earth_theology.boss.tide_armor_hint": "深渊潮甲抵消了部分常规伤害！请用圣水、受祝状态攻击、朝圣杖或神系圣物破除潮甲！",
   "theology.earth_theology.chalice.need_piety": "催动祝圣沧海圣杯需要至少 %s 点虔诚。",
-  "theology.earth_theology.chalice.activated": "祝圣沧海圣杯驱散了负面诅咒，并为周围同伴降下沧海祝福！"
+  "theology.earth_theology.chalice.activated": "祝圣沧海圣杯驱散了负面诅咒，并为周围同伴降下沧海祝福！",
+  "message.earth_theology.consecrate_need_piety": "虔诚度不足！该仪式需要 %s 点虔诚度（当前：%s）。",
+  "message.earth_theology.consecrated_genesis_tablet": "圣约碑祝圣完成（消耗 %s 虔诚度）：获得创世石板！",
+  "message.earth_theology.consecrated_fog_lantern": "圣约碑祝圣完成（消耗 %s 虔诚度）：获得迷雾提灯！",
+  "message.earth_theology.consecrated_crucible_brand": "圣约碑祝圣完成（消耗 %s 虔诚度）：获得炼狱烙印！",
+  "message.earth_theology.consecrated_end_poem_codex": "圣约碑祝圣完成（消耗 %s 虔诚度）：获得终末诗典！",
+  "message.earth_theology.consecrated_sea_chalice": "深海潮汐火盆祝圣完成（消耗 %s 虔诚度）：获得圣海圣杯！",
+  "message.earth_theology.consecrated_trident_crest": "深海潮汐火盆祝圣完成（消耗 %s 虔诚度）：获得深海三叉戟徽章！",
+  "message.earth_theology.consecrated_rift_prism": "异端裂缝锚祝圣完成（消耗 %s 虔诚度）：获得裂隙棱镜！"
 }

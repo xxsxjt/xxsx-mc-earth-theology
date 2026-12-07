@@ -212,5 +212,13 @@
   "theology.earth_theology.boss.tide_armor_broken": "Abyssal Tide Armor shattered! Sovereign takes +55% damage for 12s!",
   "theology.earth_theology.boss.tide_armor_hint": "Abyssal Tide Armor resists mundane blows! Break it with Holy Water, Blessed strikes, Pilgrim Staff, or Pantheon Relics!",
   "theology.earth_theology.chalice.need_piety": "Requires %s Piety to invoke the Sanctified Sea Chalice.",
-  "theology.earth_theology.chalice.activated": "Sanctified Sea Chalice cleansed curses and blessed nearby allies!"
+  "theology.earth_theology.chalice.activated": "Sanctified Sea Chalice cleansed curses and blessed nearby allies!",
+  "message.earth_theology.consecrate_need_piety": "Insufficient Piety! Ritual requires %s Piety (current: %s).",
+  "message.earth_theology.consecrated_genesis_tablet": "Consecrated Genesis Tablet at Covenant Obelisk (-%s Piety).",
+  "message.earth_theology.consecrated_fog_lantern": "Consecrated Fog Lantern at Covenant Obelisk (-%s Piety).",
+  "message.earth_theology.consecrated_crucible_brand": "Consecrated Crucible Brand at Covenant Obelisk (-%s Piety).",
+  "message.earth_theology.consecrated_end_poem_codex": "Consecrated End Poem Codex at Covenant Obelisk (-%s Piety).",
+  "message.earth_theology.consecrated_sea_chalice": "Consecrated Sanctified Sea Chalice at Abyssal Tide Brazier (-%s Piety).",
+  "message.earth_theology.consecrated_trident_crest": "Consecrated Abyssal Trident Crest at Abyssal Tide Brazier (-%s Piety).",
+  "message.earth_theology.consecrated_rift_prism": "Consecrated Rift Prism at Heresy Rift Anchor (-%s Piety)."
 }

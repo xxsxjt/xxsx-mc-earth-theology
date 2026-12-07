@@ -56,6 +56,10 @@ public final class AbyssalBossLoop {
         return new SovereignDamageResult(Math.max(1.0F, rawDamage * 0.55F), false, true);
     }
 
+    public static boolean canConsecrateRelic(int currentPiety, int requiredPiety) {
+        return currentPiety >= requiredPiety && requiredPiety > 0;
+    }
+
     public static int computeCrownShardDrops(boolean isAbyssalSovereign, int lootingLevel) {
         if (!isAbyssalSovereign) {
             return 0;
