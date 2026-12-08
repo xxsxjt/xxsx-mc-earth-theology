@@ -9,15 +9,6 @@
   "block.earth_theology.reliquary": "圣物匣",
   "block.earth_theology.temple_keystone": "神殿基石",
   "block.earth_theology.ward_stone": "护佑石",
-  "item.earth_theology.shrine_altar": "圣坛",
-  "item.earth_theology.prayer_candle": "祈祷烛",
-  "item.earth_theology.scripture_lectern": "经台",
-  "item.earth_theology.offering_tray": "供盘",
-  "item.earth_theology.censer": "香炉",
-  "item.earth_theology.pew": "长椅",
-  "item.earth_theology.reliquary": "圣物匣",
-  "item.earth_theology.temple_keystone": "神殿基石",
-  "item.earth_theology.ward_stone": "护佑石",
   "item.earth_theology.prayer_beads": "念珠",
   "item.earth_theology.holy_water": "圣水",
   "item.earth_theology.feast_calendar": "节庆历书",
@@ -220,5 +211,9 @@
   "message.earth_theology.consecrated_end_poem_codex": "圣约碑祝圣完成（消耗 %s 虔诚度）：获得终末诗典！",
   "message.earth_theology.consecrated_sea_chalice": "深海潮汐火盆祝圣完成（消耗 %s 虔诚度）：获得圣海圣杯！",
   "message.earth_theology.consecrated_trident_crest": "深海潮汐火盆祝圣完成（消耗 %s 虔诚度）：获得深海三叉戟徽章！",
-  "message.earth_theology.consecrated_rift_prism": "异端裂缝锚祝圣完成（消耗 %s 虔诚度）：获得裂隙棱镜！"
+  "message.earth_theology.consecrated_rift_prism": "异端裂缝锚祝圣完成（消耗 %s 虔诚度）：获得裂隙棱镜！",
+  "jei.earth_theology.category.consecration": "神系圣物祝圣仪式",
+  "jei.earth_theology.info.covenant_obelisk": "手持书（35 虔诚 -> 创世石板）、灵魂灯笼（35 虔诚 -> 迷雾提灯）、烈焰棒（40 虔诚 -> 熔炉圣印）或末影珍珠（45 虔诚 -> 终末诗典）右键约柜圣碑完成祝圣。",
+  "jei.earth_theology.info.abyssal_brazier": "在潮汐火盆召唤并击败深渊溺尸君主获得深渊王冠碎片；手持碎片右键潮汐火盆（40 虔诚 -> 祝圣海圣杯；潜行右键 50 虔诚 -> 深渊三叉戟纹章）。",
+  "jei.earth_theology.info.rift_anchor": "手持紫水晶碎片（40 虔诚）右键异端裂缝锚，即可祝圣裂隙棱镜。"
 }

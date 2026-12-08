@@ -9,15 +9,6 @@
   "block.earth_theology.reliquary": "Reliquary",
   "block.earth_theology.temple_keystone": "Temple Keystone",
   "block.earth_theology.ward_stone": "Ward Stone",
-  "item.earth_theology.shrine_altar": "Shrine Altar",
-  "item.earth_theology.prayer_candle": "Prayer Candle",
-  "item.earth_theology.scripture_lectern": "Scripture Lectern",
-  "item.earth_theology.offering_tray": "Offering Tray",
-  "item.earth_theology.censer": "Censer",
-  "item.earth_theology.pew": "Pew",
-  "item.earth_theology.reliquary": "Reliquary",
-  "item.earth_theology.temple_keystone": "Temple Keystone",
-  "item.earth_theology.ward_stone": "Ward Stone",
   "item.earth_theology.prayer_beads": "Prayer Beads",
   "item.earth_theology.holy_water": "Holy Water",
   "item.earth_theology.feast_calendar": "Feast Calendar",
@@ -220,5 +211,9 @@
   "message.earth_theology.consecrated_end_poem_codex": "Consecrated End Poem Codex at Covenant Obelisk (-%s Piety).",
   "message.earth_theology.consecrated_sea_chalice": "Consecrated Sanctified Sea Chalice at Abyssal Tide Brazier (-%s Piety).",
   "message.earth_theology.consecrated_trident_crest": "Consecrated Abyssal Trident Crest at Abyssal Tide Brazier (-%s Piety).",
-  "message.earth_theology.consecrated_rift_prism": "Consecrated Rift Prism at Heresy Rift Anchor (-%s Piety)."
+  "message.earth_theology.consecrated_rift_prism": "Consecrated Rift Prism at Heresy Rift Anchor (-%s Piety).",
+  "jei.earth_theology.category.consecration": "Pantheon Relic Consecration",
+  "jei.earth_theology.info.covenant_obelisk": "Right-click the Covenant Obelisk with Book (35 Piety -> Genesis Tablet), Soul Lantern (35 Piety -> Fog Lantern), Blaze Rod (40 Piety -> Crucible Brand), or Ender Pearl (45 Piety -> End Poem Codex).",
+  "jei.earth_theology.info.abyssal_brazier": "Summon the Abyssal Drowned Sovereign to earn Abyssal Crown Shards; right-click the Abyssal Tide Brazier with a Shard (40 Piety -> Sanctified Sea Chalice; Sneak + 50 Piety -> Abyssal Trident Crest).",
+  "jei.earth_theology.info.rift_anchor": "Right-click the Heresy Rift Anchor with an Amethyst Shard (40 Piety) to consecrate a Rift Prism."
 }
