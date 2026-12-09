@@ -1,8 +1,371 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "top": "earth_theology:block/heresy_rift_anchor_top",
-    "bottom": "earth_theology:block/heresy_rift_anchor_top",
-    "side": "earth_theology:block/heresy_rift_anchor_side"
-  }
+    "obs": "minecraft:block/crying_obsidian",
+    "cu": "minecraft:block/copper_block",
+    "rift": "minecraft:block/amethyst_block",
+    "glass": "minecraft:block/purple_stained_glass",
+    "particle": "minecraft:block/crying_obsidian"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        0,
+        1.5
+      ],
+      "to": [
+        14.5,
+        3,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#obs"
+        },
+        "south": {
+          "texture": "#obs"
+        },
+        "east": {
+          "texture": "#obs"
+        },
+        "west": {
+          "texture": "#obs"
+        },
+        "up": {
+          "texture": "#obs"
+        },
+        "down": {
+          "texture": "#obs"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        3,
+        2.5
+      ],
+      "to": [
+        5,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#obs"
+        },
+        "south": {
+          "texture": "#obs"
+        },
+        "east": {
+          "texture": "#obs"
+        },
+        "west": {
+          "texture": "#obs"
+        },
+        "up": {
+          "texture": "#obs"
+        },
+        "down": {
+          "texture": "#obs"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        3,
+        2.5
+      ],
+      "to": [
+        13.5,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#obs"
+        },
+        "south": {
+          "texture": "#obs"
+        },
+        "east": {
+          "texture": "#obs"
+        },
+        "west": {
+          "texture": "#obs"
+        },
+        "up": {
+          "texture": "#obs"
+        },
+        "down": {
+          "texture": "#obs"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        3,
+        11
+      ],
+      "to": [
+        5,
+        14,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#obs"
+        },
+        "south": {
+          "texture": "#obs"
+        },
+        "east": {
+          "texture": "#obs"
+        },
+        "west": {
+          "texture": "#obs"
+        },
+        "up": {
+          "texture": "#obs"
+        },
+        "down": {
+          "texture": "#obs"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        3,
+        11
+      ],
+      "to": [
+        13.5,
+        14,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#obs"
+        },
+        "south": {
+          "texture": "#obs"
+        },
+        "east": {
+          "texture": "#obs"
+        },
+        "west": {
+          "texture": "#obs"
+        },
+        "up": {
+          "texture": "#obs"
+        },
+        "down": {
+          "texture": "#obs"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        13,
+        2
+      ],
+      "to": [
+        14,
+        14.8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cu"
+        },
+        "south": {
+          "texture": "#cu"
+        },
+        "east": {
+          "texture": "#cu"
+        },
+        "west": {
+          "texture": "#cu"
+        },
+        "up": {
+          "texture": "#cu"
+        },
+        "down": {
+          "texture": "#cu"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        11.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rift"
+        },
+        "south": {
+          "texture": "#rift"
+        },
+        "east": {
+          "texture": "#rift"
+        },
+        "west": {
+          "texture": "#rift"
+        },
+        "up": {
+          "texture": "#rift"
+        },
+        "down": {
+          "texture": "#rift"
+        }
+      }
+    },
+    {
+      "from": [
+        4.8,
+        4.2,
+        4.8
+      ],
+      "to": [
+        11.2,
+        12.2,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    }
+  ]
 }

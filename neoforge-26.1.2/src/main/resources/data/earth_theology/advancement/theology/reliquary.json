@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_theology:reliquary"
+    },
+    "title": {
+      "translate": "advancement.earth_theology.reliquary.title"
+    },
+    "description": {
+      "translate": "advancement.earth_theology.reliquary.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_theology:reliquary"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_theology:theology/censer"
+}

@@ -215,5 +215,18 @@
   "jei.earth_theology.category.consecration": "神系圣物祝圣仪式",
   "jei.earth_theology.info.covenant_obelisk": "手持书（35 虔诚 -> 创世石板）、灵魂灯笼（35 虔诚 -> 迷雾提灯）、烈焰棒（40 虔诚 -> 熔炉圣印）或末影珍珠（45 虔诚 -> 终末诗典）右键约柜圣碑完成祝圣。",
   "jei.earth_theology.info.abyssal_brazier": "在潮汐火盆召唤并击败深渊溺尸君主获得深渊王冠碎片；手持碎片右键潮汐火盆（40 虔诚 -> 祝圣海圣杯；潜行右键 50 虔诚 -> 深渊三叉戟纹章）。",
-  "jei.earth_theology.info.rift_anchor": "手持紫水晶碎片（40 虔诚）右键异端裂缝锚，即可祝圣裂隙棱镜。"
+  "jei.earth_theology.info.rift_anchor": "手持紫水晶碎片（40 虔诚）右键异端裂缝锚，即可祝圣裂隙棱镜。",
+  "message.earth_theology.sanctuary_blessing": "圣所祝圣：恢复 8 点生命值，并神圣惩戒了周围 %s 只亡灵！",
+  "advancement.earth_theology.root.title": "神圣基石",
+  "advancement.earth_theology.root.desc": "竖立神龛祭坛（潜行右键可祈求圣所祝圣并驱逐亡灵）。",
+  "advancement.earth_theology.prayer_candle.title": "守夜烛火",
+  "advancement.earth_theology.prayer_candle.desc": "摆放三头祈祷烛台。",
+  "advancement.earth_theology.censer.title": "袅袅圣香",
+  "advancement.earth_theology.censer.desc": "铸造鎏金礼仪香炉。",
+  "advancement.earth_theology.reliquary.title": "圣物宝匣",
+  "advancement.earth_theology.reliquary.desc": "建造琉璃圣物箱供奉圣遗物。",
+  "advancement.earth_theology.scripture_lectern.title": "圣典讲坛",
+  "advancement.earth_theology.scripture_lectern.desc": "雕琢经文讲坛陈列泥金经典。",
+  "advancement.earth_theology.covenant_obelisk.title": "圣约方尖碑",
+  "advancement.earth_theology.covenant_obelisk.desc": "矗立圣约方尖碑庇佑四方。"
 }

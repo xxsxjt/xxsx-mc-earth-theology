@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_theology:censer"
+    },
+    "title": {
+      "translate": "advancement.earth_theology.censer.title"
+    },
+    "description": {
+      "translate": "advancement.earth_theology.censer.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_theology:censer"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_theology:theology/root"
+}

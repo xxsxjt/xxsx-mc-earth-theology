@@ -119,7 +119,7 @@ public final class EarthTheology {
     // ---- Blocks (9) & BlockItems ----
     public static final DeferredBlock<TheologyBlocks.ShrineAltarBlock> SHRINE_ALTAR =
             BLOCKS.registerBlock("shrine_altar", TheologyBlocks.ShrineAltarBlock::new,
-                    props -> props.mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.STONE).strength(3.0F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> SHRINE_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(SHRINE_ALTAR);
 
     public static final DeferredBlock<TheologyBlocks.PrayerCandleBlock> PRAYER_CANDLE =
@@ -129,53 +129,53 @@ public final class EarthTheology {
 
     public static final DeferredBlock<TheologyBlocks.ScriptureLecternBlock> SCRIPTURE_LECTERN =
             BLOCKS.registerBlock("scripture_lectern", TheologyBlocks.ScriptureLecternBlock::new,
-                    props -> props.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD));
+                    props -> props.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> SCRIPTURE_LECTERN_ITEM = ITEMS.registerSimpleBlockItem(SCRIPTURE_LECTERN);
 
     public static final DeferredBlock<TheologyBlocks.OfferingTrayBlock> OFFERING_TRAY =
             BLOCKS.registerBlock("offering_tray", TheologyBlocks.OfferingTrayBlock::new,
-                    props -> props.mapColor(MapColor.GOLD).strength(1.5F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.GOLD).strength(1.5F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> OFFERING_TRAY_ITEM = ITEMS.registerSimpleBlockItem(OFFERING_TRAY);
 
     public static final DeferredBlock<TheologyBlocks.CenserBlock> CENSER =
             BLOCKS.registerBlock("censer", TheologyBlocks.CenserBlock::new,
-                    props -> props.mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL));
+                    props -> props.mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).noOcclusion());
     public static final DeferredItem<BlockItem> CENSER_ITEM = ITEMS.registerSimpleBlockItem(CENSER);
 
     public static final DeferredBlock<TheologyBlocks.PewBlock> PEW =
             BLOCKS.registerBlock("pew", TheologyBlocks.PewBlock::new,
-                    props -> props.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD));
+                    props -> props.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> PEW_ITEM = ITEMS.registerSimpleBlockItem(PEW);
 
     public static final DeferredBlock<TheologyBlocks.ReliquaryBlock> RELIQUARY =
             BLOCKS.registerBlock("reliquary", TheologyBlocks.ReliquaryBlock::new,
-                    props -> props.mapColor(MapColor.GOLD).strength(4.0F, 1200.0F).sound(SoundType.METAL));
+                    props -> props.mapColor(MapColor.GOLD).strength(4.0F, 1200.0F).sound(SoundType.METAL).noOcclusion());
     public static final DeferredItem<BlockItem> RELIQUARY_ITEM = ITEMS.registerSimpleBlockItem(RELIQUARY);
 
     public static final DeferredBlock<TheologyBlocks.TempleKeystoneBlock> TEMPLE_KEYSTONE =
             BLOCKS.registerBlock("temple_keystone", TheologyBlocks.TempleKeystoneBlock::new,
-                    props -> props.mapColor(MapColor.STONE).strength(5.0F, 1200.0F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.STONE).strength(5.0F, 1200.0F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> TEMPLE_KEYSTONE_ITEM = ITEMS.registerSimpleBlockItem(TEMPLE_KEYSTONE);
 
     public static final DeferredBlock<TheologyBlocks.WardStoneBlock> WARD_STONE =
             BLOCKS.registerBlock("ward_stone", TheologyBlocks.WardStoneBlock::new,
-                    props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> WARD_STONE_ITEM = ITEMS.registerSimpleBlockItem(WARD_STONE);
 
     // ---- Stage 7 Pantheon Ritual Blocks (3) ----
     public static final DeferredBlock<TheologyPantheonBlocks.CovenantObeliskBlock> COVENANT_OBELISK =
             BLOCKS.registerBlock("covenant_obelisk", TheologyPantheonBlocks.CovenantObeliskBlock::new,
-                    props -> props.mapColor(MapColor.GOLD).strength(4.5F, 1200.0F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.GOLD).strength(4.5F, 1200.0F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> COVENANT_OBELISK_ITEM = ITEMS.registerSimpleBlockItem(COVENANT_OBELISK);
 
     public static final DeferredBlock<TheologyPantheonBlocks.AbyssalTideBrazierBlock> ABYSSAL_TIDE_BRAZIER =
             BLOCKS.registerBlock("abyssal_tide_brazier", TheologyPantheonBlocks.AbyssalTideBrazierBlock::new,
-                    props -> props.mapColor(MapColor.COLOR_CYAN).strength(4.0F, 600.0F).sound(SoundType.METAL));
+                    props -> props.mapColor(MapColor.COLOR_CYAN).strength(4.0F, 600.0F).sound(SoundType.METAL).noOcclusion());
     public static final DeferredItem<BlockItem> ABYSSAL_TIDE_BRAZIER_ITEM = ITEMS.registerSimpleBlockItem(ABYSSAL_TIDE_BRAZIER);
 
     public static final DeferredBlock<TheologyPantheonBlocks.HeresyRiftAnchorBlock> HERESY_RIFT_ANCHOR =
             BLOCKS.registerBlock("heresy_rift_anchor", TheologyPantheonBlocks.HeresyRiftAnchorBlock::new,
-                    props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 1200.0F).sound(SoundType.STONE));
+                    props -> props.mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 1200.0F).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> HERESY_RIFT_ANCHOR_ITEM = ITEMS.registerSimpleBlockItem(HERESY_RIFT_ANCHOR);
 
     // ---- BlockEntityTypes (6) ----

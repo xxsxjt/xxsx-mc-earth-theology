@@ -32,7 +32,14 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -76,6 +83,12 @@ public final class TheologyBlocks {
 
     /** T-002 shrine_altar. */
     public static final class ShrineAltarBlock extends Block implements EntityBlock {
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+            if (random.nextInt(4) == 0) {
+                level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.25 + random.nextDouble() * 0.5, pos.getY() + 1.05, pos.getZ() + 0.25 + random.nextDouble() * 0.5, 0, 0.025, 0);
+            }
+        }
         public ShrineAltarBlock(Properties properties) {
             super(properties);
         }
@@ -156,6 +169,26 @@ public final class TheologyBlocks {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (player.isShiftKeyDown()) {
+                if (!level.isClientSide() && level instanceof ServerLevel sl) {
+                    player.heal(8.0F);
+                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, 0));
+                    int banished = 0;
+                    for (LivingEntity mob : sl.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(12.0D))) {
+                        if (mob.is(EntityTypeTags.UNDEAD)) {
+                            mob.hurtServer(sl, level.damageSources().magic(), 8.0F);
+                            mob.igniteForSeconds(5);
+                            sl.sendParticles(ParticleTypes.END_ROD, mob.getX(), mob.getY() + 1.0D, mob.getZ(), 10, 0.3D, 0.5D, 0.3D, 0.05D);
+                            banished++;
+                        }
+                    }
+                    sl.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.0F, 1.15F);
+                    sl.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 24, 0.9D, 0.5D, 0.9D, 0.04D);
+                    player.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_blessing", banished));
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
                 SanctumFieldSavedData field = SanctumFieldSavedData.get(serverLevel);
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt = field.getAltar(pos);

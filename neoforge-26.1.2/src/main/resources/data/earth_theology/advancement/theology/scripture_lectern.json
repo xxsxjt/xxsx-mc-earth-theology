@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_theology:scripture_lectern"
+    },
+    "title": {
+      "translate": "advancement.earth_theology.scripture_lectern.title"
+    },
+    "description": {
+      "translate": "advancement.earth_theology.scripture_lectern.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_theology:scripture_lectern"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_theology:theology/prayer_candle"
+}

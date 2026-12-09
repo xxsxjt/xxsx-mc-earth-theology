@@ -215,5 +215,18 @@
   "jei.earth_theology.category.consecration": "Pantheon Relic Consecration",
   "jei.earth_theology.info.covenant_obelisk": "Right-click the Covenant Obelisk with Book (35 Piety -> Genesis Tablet), Soul Lantern (35 Piety -> Fog Lantern), Blaze Rod (40 Piety -> Crucible Brand), or Ender Pearl (45 Piety -> End Poem Codex).",
   "jei.earth_theology.info.abyssal_brazier": "Summon the Abyssal Drowned Sovereign to earn Abyssal Crown Shards; right-click the Abyssal Tide Brazier with a Shard (40 Piety -> Sanctified Sea Chalice; Sneak + 50 Piety -> Abyssal Trident Crest).",
-  "jei.earth_theology.info.rift_anchor": "Right-click the Heresy Rift Anchor with an Amethyst Shard (40 Piety) to consecrate a Rift Prism."
+  "jei.earth_theology.info.rift_anchor": "Right-click the Heresy Rift Anchor with an Amethyst Shard (40 Piety) to consecrate a Rift Prism.",
+  "message.earth_theology.sanctuary_blessing": "Sanctuary Blessing: Restored +8 HP and smote %s Undead!",
+  "advancement.earth_theology.root.title": "Sacred Foundation",
+  "advancement.earth_theology.root.desc": "Raise a Shrine Altar (Shift+Right-Click to invoke Sanctuary Blessing).",
+  "advancement.earth_theology.prayer_candle.title": "Vigil Light",
+  "advancement.earth_theology.prayer_candle.desc": "Place a triple Prayer Candelabrum.",
+  "advancement.earth_theology.censer.title": "Rising Incense",
+  "advancement.earth_theology.censer.desc": "Craft a gilded liturgical Censer.",
+  "advancement.earth_theology.reliquary.title": "Vessel of Grace",
+  "advancement.earth_theology.reliquary.desc": "Enshrine sacred relics in a glass Reliquary.",
+  "advancement.earth_theology.scripture_lectern.title": "Living Word",
+  "advancement.earth_theology.scripture_lectern.desc": "Carve a Scripture Lectern for illuminated codices.",
+  "advancement.earth_theology.covenant_obelisk.title": "Pillar of Covenant",
+  "advancement.earth_theology.covenant_obelisk.desc": "Erect a Covenant Obelisk to sanctify the realm."
 }

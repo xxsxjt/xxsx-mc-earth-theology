@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_theology:covenant_obelisk"
+    },
+    "title": {
+      "translate": "advancement.earth_theology.covenant_obelisk.title"
+    },
+    "description": {
+      "translate": "advancement.earth_theology.covenant_obelisk.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_theology:covenant_obelisk"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_theology:theology/reliquary"
+}

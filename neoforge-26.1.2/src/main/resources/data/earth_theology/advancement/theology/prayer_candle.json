@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_theology:prayer_candle"
+    },
+    "title": {
+      "translate": "advancement.earth_theology.prayer_candle.title"
+    },
+    "description": {
+      "translate": "advancement.earth_theology.prayer_candle.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_theology:prayer_candle"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_theology:theology/root"
+}
