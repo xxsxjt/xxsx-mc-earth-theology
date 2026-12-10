@@ -23,5 +23,8 @@
       }
     }
   },
-  "parent": "earth_theology:theology/prayer_candle"
+  "parent": "earth_theology:theology/prayer_candle",
+  "rewards": {
+    "experience": 100
+  }
 }

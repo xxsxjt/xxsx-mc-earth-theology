@@ -23,5 +23,8 @@
       }
     }
   },
-  "parent": "earth_theology:theology/root"
+  "parent": "earth_theology:theology/root",
+  "rewards": {
+    "experience": 40
+  }
 }
