@@ -1,5 +1,9 @@
 package com.xxsx.earth.theology;
 
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import com.mojang.serialization.MapCodec;
 import com.xxsx.earth.lore.api.Grade;
 import com.xxsx.earth.lore.api.LoreApi;
@@ -83,6 +87,10 @@ public final class TheologyBlocks {
 
     /** T-002 shrine_altar. */
     public static final class ShrineAltarBlock extends Block implements EntityBlock {
+        private static final VoxelShape SHRINE_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 15.0D, 15.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHRINE_SHAPE; }
+        @Override protected boolean hasAnalogOutputSignal(BlockState s) { return true; }
+        @Override protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos p, Direction d) { return l.getBlockEntity(p) instanceof TheologyBlockEntities.ShrineAltarBlockEntity ? 15 : 0; }
         @Override
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
             if (random.nextInt(4) == 0) {
@@ -430,6 +438,8 @@ public final class TheologyBlocks {
 
     /** T-003 prayer_candle. */
     public static final class PrayerCandleBlock extends Block {
+        private static final VoxelShape CANDLE_SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 10.0D, 11.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return CANDLE_SHAPE; }
         public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
         public PrayerCandleBlock(Properties properties) {
@@ -490,6 +500,8 @@ public final class TheologyBlocks {
 
     /** T-004 scripture_lectern. */
     public static final class ScriptureLecternBlock extends Block implements EntityBlock {
+        private static final VoxelShape LECTERN_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 15.0D, 15.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return LECTERN_SHAPE; }
         public static final BooleanProperty HAS_SCROLL = BooleanProperty.create("has_scroll");
 
         public ScriptureLecternBlock(Properties properties) {
@@ -572,6 +584,10 @@ public final class TheologyBlocks {
 
     /** T-005 offering_tray. */
     public static final class OfferingTrayBlock extends Block implements EntityBlock {
+        private static final VoxelShape TRAY_SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 5.0D, 14.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return TRAY_SHAPE; }
+        @Override protected boolean hasAnalogOutputSignal(BlockState s) { return true; }
+        @Override protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos p, Direction d) { return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(l.getBlockEntity(p)); }
         public OfferingTrayBlock(Properties properties) {
             super(properties);
         }
@@ -655,6 +671,10 @@ public final class TheologyBlocks {
 
     /** T-007 censer. */
     public static final class CenserBlock extends Block implements EntityBlock {
+        private static final VoxelShape CENSER_SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 12.0D, 12.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return CENSER_SHAPE; }
+        @Override protected boolean hasAnalogOutputSignal(BlockState s) { return true; }
+        @Override protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos p, Direction d) { return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(l.getBlockEntity(p)); }
         public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
         public CenserBlock(Properties properties) {
@@ -731,6 +751,8 @@ public final class TheologyBlocks {
 
     /** T-008 pew. */
     public static final class PewBlock extends HorizontalDirectionalBlock {
+        private static final VoxelShape PEW_SHAPE = Block.box(0.0D, 0.0D, 1.0D, 16.0D, 11.0D, 15.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return PEW_SHAPE; }
         public static final MapCodec<PewBlock> CODEC = simpleCodec(PewBlock::new);
         public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
@@ -785,6 +807,12 @@ public final class TheologyBlocks {
 
     /** T-010 reliquary. */
     public static final class ReliquaryBlock extends Block implements EntityBlock {
+        private static final VoxelShape RELIQUARY_SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 15.0D, 14.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return RELIQUARY_SHAPE; }
+        @Override protected boolean hasAnalogOutputSignal(BlockState s) { return true; }
+        @Override protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos p, Direction d) {
+            return (l.getBlockEntity(p) instanceof TheologyBlockEntities.ReliquaryBlockEntity r && !r.relic().isEmpty()) ? 15 : 0;
+        }
         public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
 
         public ReliquaryBlock(Properties properties) {
@@ -879,6 +907,8 @@ public final class TheologyBlocks {
 
     /** T-012 temple_keystone. */
     public static final class TempleKeystoneBlock extends Block {
+        private static final VoxelShape KEYSTONE_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 15.0D, 15.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return KEYSTONE_SHAPE; }
         public TempleKeystoneBlock(Properties properties) {
             super(properties);
         }
@@ -929,6 +959,8 @@ public final class TheologyBlocks {
 
     /** T-015 ward_stone. */
     public static final class WardStoneBlock extends Block implements EntityBlock {
+        private static final VoxelShape WARD_SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 16.0D, 13.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return WARD_SHAPE; }
         public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
         public WardStoneBlock(Properties properties) {

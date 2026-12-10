@@ -56,6 +56,11 @@ public final class EarthTheologyClient {
 
     private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(EarthTheology.SEAT_ENTITY.get(), SeatRenderer::new);
+        event.registerBlockEntityRenderer(EarthTheology.SHRINE_ALTAR_BE.get(), TheologyBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(EarthTheology.SCRIPTURE_LECTERN_BE.get(), TheologyBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(EarthTheology.OFFERING_TRAY_BE.get(), TheologyBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(EarthTheology.CENSER_BE.get(), TheologyBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(EarthTheology.RELIQUARY_BE.get(), TheologyBlockEntityRenderer::new);
     }
 
     private static void registerGuiLayers(RegisterGuiLayersEvent event) {

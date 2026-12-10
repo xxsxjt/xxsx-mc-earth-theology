@@ -1,5 +1,8 @@
 package com.xxsx.earth.theology;
 
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -60,6 +63,8 @@ public final class TheologyPantheonBlocks {
     }
 
     public static final class CovenantObeliskBlock extends Block {
+        private static final VoxelShape PANTHEON_SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 16.0D, 13.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return PANTHEON_SHAPE; }
         public CovenantObeliskBlock(Properties props) { super(props); }
 
         @Override
@@ -135,6 +140,8 @@ public final class TheologyPantheonBlocks {
     }
 
     public static final class AbyssalTideBrazierBlock extends Block {
+        private static final VoxelShape PANTHEON_SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 14.0D, 14.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return PANTHEON_SHAPE; }
         public AbyssalTideBrazierBlock(Properties props) { super(props); }
 
         @Override
@@ -191,6 +198,8 @@ public final class TheologyPantheonBlocks {
     }
 
     public static final class HeresyRiftAnchorBlock extends Block {
+        private static final VoxelShape PANTHEON_SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 15.0D, 14.0D);
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return PANTHEON_SHAPE; }
         public HeresyRiftAnchorBlock(Properties props) { super(props); }
 
         @Override

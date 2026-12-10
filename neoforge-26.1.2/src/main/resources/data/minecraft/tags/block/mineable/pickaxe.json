@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "earth_theology:abyssal_tide_brazier",
+    "earth_theology:censer",
+    "earth_theology:covenant_obelisk",
+    "earth_theology:heresy_rift_anchor",
+    "earth_theology:offering_tray",
+    "earth_theology:reliquary",
+    "earth_theology:shrine_altar",
+    "earth_theology:temple_keystone",
+    "earth_theology:ward_stone"
+  ]
+}

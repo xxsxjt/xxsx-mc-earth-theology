@@ -40,6 +40,23 @@ public final class TheologyBlockEntities {
 
     /** T-002 shrine_altar BlockEntity. */
     public static final class ShrineAltarBlockEntity extends BlockEntity {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private UUID ownerUuid;
         private int waterCooldown;
         private int exorcismCooldown;
@@ -192,6 +209,23 @@ public final class TheologyBlockEntities {
 
     /** T-004 scripture_lectern BlockEntity. */
     public static final class ScriptureLecternBlockEntity extends BlockEntity {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private ItemStack scroll = ItemStack.EMPTY;
 
         public ScriptureLecternBlockEntity(BlockPos pos, BlockState state) {
@@ -239,6 +273,23 @@ public final class TheologyBlockEntities {
 
     /** T-005 offering_tray BlockEntity (accepts hopper from UP for #earth_theology:offerings). */
     public static final class OfferingTrayBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private static final int[] SLOTS_UP = {0, 1, 2, 3};
         private static final int[] SLOTS_NONE = {};
         private NonNullList<ItemStack> contents = NonNullList.withSize(4, ItemStack.EMPTY);
@@ -409,6 +460,23 @@ public final class TheologyBlockEntities {
 
     /** T-007 censer BlockEntity (accepts hopper from UP for incense). */
     public static final class CenserBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private static final int[] SLOTS_UP = {0};
         private static final int[] SLOTS_NONE = {};
         private NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
@@ -534,6 +602,23 @@ public final class TheologyBlockEntities {
 
     /** T-010 reliquary BlockEntity. */
     public static final class ReliquaryBlockEntity extends BlockEntity {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private ItemStack relic = ItemStack.EMPTY;
         private UUID ownerUuid;
 
@@ -593,6 +678,23 @@ public final class TheologyBlockEntities {
 
     /** T-015 ward_stone BlockEntity. */
     public static final class WardStoneBlockEntity extends BlockEntity {
+        public void syncToClient() {
+            if (level != null && !level.isClientSide()) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+            return saveWithoutMetadata(registries);
+        }
+
+        @org.jetbrains.annotations.Nullable
+        @Override
+        public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+            return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+        }
+
         private int water;
         private boolean active;
         private long lastUpkeepDay = -1L;
