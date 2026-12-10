@@ -179,6 +179,13 @@ public final class TheologyBlocks {
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player.isShiftKeyDown()) {
                 if (!level.isClientSide() && level instanceof ServerLevel sl) {
+                    long now = sl.getGameTime();
+                    long until = player.getPersistentData().getLongOr("earth_theology_sanctuary_cd", 0L);
+                    if (now < until) {
+                        player.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_cooldown", Math.max(1L, (until - now + 19L) / 20L)));
+                        return InteractionResult.SUCCESS;
+                    }
+                    player.getPersistentData().putLong("earth_theology_sanctuary_cd", now + 600L);
                     player.heal(8.0F);
                     player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
                     player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, 0));

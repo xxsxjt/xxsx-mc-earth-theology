@@ -32,6 +32,8 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraft.ChatFormatting;
 import org.lwjgl.glfw.GLFW;
 
 public final class EarthTheologyClient {
@@ -50,6 +52,7 @@ public final class EarthTheologyClient {
         modBus.addListener(EarthTheologyClient::registerEntityRenderers);
         modBus.addListener(EarthTheologyClient::registerGuiLayers);
         modBus.addListener(EarthTheologyClient::registerKeyMappings);
+        NeoForge.EVENT_BUS.addListener(EarthTheologyClient::onItemTooltip);
         NeoForge.EVENT_BUS.addListener(EarthTheologyClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(EarthTheologyClient::onRenderPlayerPre);
     }
@@ -237,5 +240,14 @@ public final class EarthTheologyClient {
             return new EntityRenderState();
         }
     }
-}
 
+    private static void onItemTooltip(ItemTooltipEvent event) {
+        var stack = event.getItemStack();
+        if (stack.is(EarthTheology.SHRINE_ALTAR.get().asItem())) {
+            event.getToolTip().add(Component.translatable("tooltip.earth_theology.shrine_altar").withStyle(ChatFormatting.GOLD));
+        } else if (stack.is(EarthTheology.OFFERING_TRAY.get().asItem())) {
+            event.getToolTip().add(Component.translatable("tooltip.earth_theology.offering_tray").withStyle(ChatFormatting.YELLOW));
+        }
+    }
+
+}

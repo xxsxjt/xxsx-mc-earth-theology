@@ -228,5 +228,8 @@
   "advancement.earth_theology.scripture_lectern.title": "Living Word",
   "advancement.earth_theology.scripture_lectern.desc": "Carve a Scripture Lectern for illuminated codices.",
   "advancement.earth_theology.covenant_obelisk.title": "Pillar of Covenant",
-  "advancement.earth_theology.covenant_obelisk.desc": "Erect a Covenant Obelisk to sanctify the realm."
+  "advancement.earth_theology.covenant_obelisk.desc": "Erect a Covenant Obelisk to sanctify the realm.",
+  "message.earth_theology.sanctuary_cooldown": "Sanctuary Blessing cooling down (%ss left)",
+  "tooltip.earth_theology.shrine_altar": "Shift+Right-Click for Sanctuary Blessing (30s cooldown: +8 HP, Regen/Resistance & 12-block Undead Smite).",
+  "tooltip.earth_theology.offering_tray": "4-slot 2×2 sacred offering tray with live Redstone Comparator output and Hopper input support."
 }

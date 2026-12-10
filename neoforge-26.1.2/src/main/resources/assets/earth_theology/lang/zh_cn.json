@@ -228,5 +228,8 @@
   "advancement.earth_theology.scripture_lectern.title": "圣典讲坛",
   "advancement.earth_theology.scripture_lectern.desc": "雕琢经文讲坛陈列泥金经典。",
   "advancement.earth_theology.covenant_obelisk.title": "圣约方尖碑",
-  "advancement.earth_theology.covenant_obelisk.desc": "矗立圣约方尖碑庇佑四方。"
+  "advancement.earth_theology.covenant_obelisk.desc": "矗立圣约方尖碑庇佑四方。",
+  "message.earth_theology.sanctuary_cooldown": "圣域祝福冷却中（剩余 %s 秒）",
+  "tooltip.earth_theology.shrine_altar": "潜行右键触发【圣域祝福】（30 秒冷却：回血 +8 HP、再生/抗性并惩戒 12 格内亡灵）；支持神圣仪式祝圣。",
+  "tooltip.earth_theology.offering_tray": "4 格 2×2 实景祭品陈列盘，支持红石比较器信号与顶部漏斗自动献祭。"
 }
