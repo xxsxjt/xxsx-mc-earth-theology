@@ -178,21 +178,38 @@ public final class TheologyBlocks {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player.isShiftKeyDown()) {
-                if (!level.isClientSide() && level instanceof ServerLevel sl) {
+                if (!level.isClientSide() && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
                     long now = sl.getGameTime();
-                    long until = player.getPersistentData().getLongOr("earth_theology_sanctuary_cd", 0L);
+                    long until = sp.getPersistentData().getLongOr("earth_theology_sanctuary_cd", 0L);
                     if (now < until) {
-                        player.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_cooldown", Math.max(1L, (until - now + 19L) / 20L)));
+                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_cooldown", Math.max(1L, (until - now + 19L) / 20L)));
                         return InteractionResult.SUCCESS;
                     }
-                    player.getPersistentData().putLong("earth_theology_sanctuary_cd", now + 600L);
-                    player.heal(8.0F);
-                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
-                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 300, 0));
+                    int sanctum = SanctumFieldSavedData.get(sl).getSanctumAt(sl, pos);
+                    if (sanctum < 12) {
+                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_need_sanctum", sanctum, 12));
+                        sl.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.5F, 0.75F);
+                        return InteractionResult.SUCCESS;
+                    }
+                    PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
+                    if (piety.value() < 15) {
+                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_need_piety", piety.value(), 15));
+                        sl.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.5F, 0.75F);
+                        return InteractionResult.SUCCESS;
+                    }
+                    piety.addPiety(-15);
+                    sp.setData(EarthTheology.PIETY.get(), piety);
+                    sp.getPersistentData().putLong("earth_theology_sanctuary_cd", now + 600L);
+                    float healAmt = Math.min(10.0F, 4.0F + sanctum / 10.0F);
+                    int wardTicks = Math.min(480, 160 + sanctum * 5);
+                    float smiteDmg = Math.min(14.0F, 6.0F + sanctum / 6.0F);
+                    sp.heal(healAmt);
+                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, Math.min(240, 120 + sanctum * 2), 0));
+                    sp.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, wardTicks, 0));
                     int banished = 0;
                     for (LivingEntity mob : sl.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(12.0D))) {
                         if (mob.is(EntityTypeTags.UNDEAD)) {
-                            mob.hurtServer(sl, level.damageSources().magic(), 8.0F);
+                            mob.hurtServer(sl, level.damageSources().magic(), smiteDmg);
                             mob.igniteForSeconds(5);
                             sl.sendParticles(ParticleTypes.END_ROD, mob.getX(), mob.getY() + 1.0D, mob.getZ(), 10, 0.3D, 0.5D, 0.3D, 0.05D);
                             banished++;
@@ -200,7 +217,7 @@ public final class TheologyBlocks {
                     }
                     sl.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.0F, 1.15F);
                     sl.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 24, 0.9D, 0.5D, 0.9D, 0.04D);
-                    player.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_blessing", banished));
+                    sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_blessing", banished, piety.value()));
                 }
                 return InteractionResult.SUCCESS;
             }

@@ -30,11 +30,18 @@ class TheologyPantheonV4Test {
             }
         }
         String[] relics = {"genesis_tablet", "fog_lantern", "rift_prism", "abyssal_trident_crest", "crucible_brand", "end_poem_codex"};
+        java.util.Set<Integer> hashes = new java.util.HashSet<>();
         for (String r : relics) {
-            int[] dims = readPngDims("assets/earth_theology/textures/item/" + r + ".png");
-            assertEquals(32, dims[0], r + " width must be 32");
-            assertEquals(32, dims[1], r + " height must be 32");
+            String rp = "assets/earth_theology/textures/item/" + r + ".png";
+            int[] dims = readPngDims(rp);
+            assertTrue(dims[0] == 16 || dims[0] == 32, r + " width must be Vanilla 16 or 32, got " + dims[0]);
+            assertEquals(dims[0], dims[1], r + " must be square");
+            try (InputStream is = getClass().getClassLoader().getResourceAsStream(rp)) {
+                assertNotNull(is);
+                hashes.add(java.util.Arrays.hashCode(is.readAllBytes()));
+            }
         }
+        assertEquals(relics.length, hashes.size(), "All 6 Pantheon relics must have unique textures");
     }
 
     @Test

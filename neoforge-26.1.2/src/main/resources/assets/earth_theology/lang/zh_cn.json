@@ -216,7 +216,7 @@
   "jei.earth_theology.info.covenant_obelisk": "手持书（35 虔诚 -> 创世石板）、灵魂灯笼（35 虔诚 -> 迷雾提灯）、烈焰棒（40 虔诚 -> 熔炉圣印）或末影珍珠（45 虔诚 -> 终末诗典）右键约柜圣碑完成祝圣。",
   "jei.earth_theology.info.abyssal_brazier": "在潮汐火盆召唤并击败深渊溺尸君主获得深渊王冠碎片；手持碎片右键潮汐火盆（40 虔诚 -> 祝圣海圣杯；潜行右键 50 虔诚 -> 深渊三叉戟纹章）。",
   "jei.earth_theology.info.rift_anchor": "手持紫水晶碎片（40 虔诚）右键异端裂缝锚，即可祝圣裂隙棱镜。",
-  "message.earth_theology.sanctuary_blessing": "圣所祝圣：恢复 8 点生命值，并神圣惩戒了周围 %s 只亡灵！",
+  "message.earth_theology.sanctuary_blessing": "圣所赐福（-15 虔诚度）：净化了 %s 只亡灵生物（剩余虔诚度：%s）。",
   "advancement.earth_theology.root.title": "神圣基石",
   "advancement.earth_theology.root.desc": "竖立神龛祭坛（潜行右键可祈求圣所祝圣并驱逐亡灵）。",
   "advancement.earth_theology.prayer_candle.title": "守夜烛火",
@@ -231,5 +231,7 @@
   "advancement.earth_theology.covenant_obelisk.desc": "矗立圣约方尖碑庇佑四方。",
   "message.earth_theology.sanctuary_cooldown": "圣域祝福冷却中（剩余 %s 秒）",
   "tooltip.earth_theology.shrine_altar": "潜行右键触发【圣域祝福】（30 秒冷却：回血 +8 HP、再生/抗性并惩戒 12 格内亡灵）；支持神圣仪式祝圣。",
-  "tooltip.earth_theology.offering_tray": "4 格 2×2 实景祭品陈列盘，支持红石比较器信号与顶部漏斗自动献祭。"
+  "tooltip.earth_theology.offering_tray": "4 格 2×2 实景祭品陈列盘，支持红石比较器信号与顶部漏斗自动献祭。",
+  "message.earth_theology.sanctuary_need_sanctum": "祭坛圣域强度不足（%s/%s），请先在周围布置祈祷蜡烛、长椅或圣物匣。",
+  "message.earth_theology.sanctuary_need_piety": "虔诚度不足（%s/%s），请先焚香、祷告或举行圣餐礼仪积累虔诚。"
 }

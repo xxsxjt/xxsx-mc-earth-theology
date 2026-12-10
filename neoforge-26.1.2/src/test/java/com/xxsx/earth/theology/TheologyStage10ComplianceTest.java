@@ -19,9 +19,9 @@ class TheologyStage10ComplianceTest {
 
     @Test
     void versionSyncedTo061() throws IOException {
-        assertTrue(Files.readString(Path.of("build.gradle"), StandardCharsets.UTF_8).contains("version = '0.7.3'"));
+        assertTrue(Files.readString(Path.of("build.gradle"), StandardCharsets.UTF_8).contains("version = '0.7.4'"));
         assertTrue(Files.readString(Path.of("src/main/resources/META-INF/neoforge.mods.toml"), StandardCharsets.UTF_8)
-                .contains("version=\"0.7.3\""));
+                .contains("version=\"0.7.4\""));
     }
 
     @Test
