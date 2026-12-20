@@ -5,9 +5,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.mojang.serialization.MapCodec;
-import com.xxsx.earth.lore.api.Grade;
-import com.xxsx.earth.lore.api.LoreApi;
-import com.xxsx.earth.lore.api.StudyResult;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -297,9 +294,9 @@ public final class TheologyBlocks {
                 playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
-            boolean knowsHolyWater = LoreApi.knows(player, TheologyLoreIntegration.NODE_HOLY_WATER);
-            boolean knowsMastery = LoreApi.knows(player, TheologyLoreIntegration.NODE_MASTERY);
-            Grade grade = TheologyMath.resolveHolyWaterGrade(sanctum, knowsHolyWater, knowsMastery);
+            boolean knowsHolyWater = TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_HOLY_WATER);
+            boolean knowsMastery = TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_MASTERY);
+            TheologyGrade grade = TheologyMath.resolveHolyWaterGrade(sanctum, knowsHolyWater, knowsMastery);
             ItemStack holyWater = TheologyItems.HolyWaterItem.create(grade, sanctum);
             altarBe.setWaterCooldown(100);
             if (!player.getAbilities().instabuild) {
@@ -328,7 +325,7 @@ public final class TheologyBlocks {
                 SanctumFieldSavedData field,
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt
         ) {
-            if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_BLESSINGS)) {
+            if (!TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_BLESSINGS)) {
                 playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
@@ -379,7 +376,7 @@ public final class TheologyBlocks {
                 SanctumFieldSavedData field,
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt
         ) {
-            if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_EXORCISM)) {
+            if (!TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_EXORCISM)) {
                 playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
@@ -588,8 +585,7 @@ public final class TheologyBlocks {
                 return InteractionResult.SUCCESS;
             }
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-                StudyResult result = LoreApi.beginStudy(serverPlayer, scroll);
-                if (!result.started()) {
+                if (!TheologyLoreIntegration.beginStudy(serverPlayer, scroll)) {
                     playRejectCue(serverLevel, pos);
                     return InteractionResult.FAIL;
                 }

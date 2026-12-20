@@ -1,115 +1,158 @@
 package com.xxsx.earth.theology;
 
-import com.xxsx.earth.lore.api.ConditionProvider;
-import com.xxsx.earth.lore.api.Grade;
-import com.xxsx.earth.lore.api.GradeAccess;
-import com.xxsx.earth.lore.api.LoreApi;
-import com.xxsx.earth.lore.api.LoreLearnedEvent;
-import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.ModList;
 
 /**
- * Bridges Earth: Theology with Earth: Lore (18 册 §2, 10 册 A-010/A-011/A-014).
+ * Optional Earth: Lore facade for Earth: Theology (Plan A v0.9.6).
+ * Zero direct com.xxsx.earth.lore.* imports; degrades safely when earth_lore is absent.
  */
 public final class TheologyLoreIntegration {
     public static final Identifier DISCIPLINE_THE = Identifier.fromNamespaceAndPath("earth_lore", "the");
+    public static final Identifier NODE_PRAYER = Identifier.fromNamespaceAndPath("earth_theology", "the/prayer");
+    public static final Identifier NODE_SANCTUM = Identifier.fromNamespaceAndPath("earth_theology", "the/sanctum");
+    public static final Identifier NODE_SCRIPTURES = Identifier.fromNamespaceAndPath("earth_theology", "the/scriptures");
+    public static final Identifier NODE_OFFERINGS = Identifier.fromNamespaceAndPath("earth_theology", "the/offerings");
+    public static final Identifier NODE_BLESSINGS = Identifier.fromNamespaceAndPath("earth_theology", "the/blessings");
+    public static final Identifier NODE_HOLY_WATER = Identifier.fromNamespaceAndPath("earth_theology", "the/holy_water");
+    public static final Identifier NODE_EXORCISM = Identifier.fromNamespaceAndPath("earth_theology", "the/exorcism");
+    public static final Identifier NODE_HEALING_PRAYER = Identifier.fromNamespaceAndPath("earth_theology", "the/healing_prayer");
+    public static final Identifier NODE_CALENDAR = Identifier.fromNamespaceAndPath("earth_theology", "the/liturgical_calendar");
+    public static final Identifier NODE_RELICS = Identifier.fromNamespaceAndPath("earth_theology", "the/relics");
+    public static final Identifier NODE_TEMPLE = Identifier.fromNamespaceAndPath("earth_theology", "the/temple");
+    public static final Identifier NODE_ORDINATION = Identifier.fromNamespaceAndPath("earth_theology", "the/ordination");
+    public static final Identifier NODE_REVELATION = Identifier.fromNamespaceAndPath("earth_theology", "the/revelation");
+    public static final Identifier NODE_SANCTUARY_WARD = Identifier.fromNamespaceAndPath("earth_theology", "the/sanctuary_ward");
+    public static final Identifier NODE_PILGRIMAGE = Identifier.fromNamespaceAndPath("earth_theology", "the/pilgrimage");
+    public static final Identifier NODE_MIRACLES = Identifier.fromNamespaceAndPath("earth_theology", "the/miracles");
+    public static final Identifier NODE_MASTERY = Identifier.fromNamespaceAndPath("earth_theology", "the/theology_mastery");
 
-    public static final Identifier NODE_PRAYER = EarthTheology.id("the/prayer");
-    public static final Identifier NODE_SANCTUM = EarthTheology.id("the/sanctum");
-    public static final Identifier NODE_SCRIPTURES = EarthTheology.id("the/scriptures");
-    public static final Identifier NODE_OFFERINGS = EarthTheology.id("the/offerings");
-    public static final Identifier NODE_BLESSINGS = EarthTheology.id("the/blessings");
-    public static final Identifier NODE_HOLY_WATER = EarthTheology.id("the/holy_water");
-    public static final Identifier NODE_EXORCISM = EarthTheology.id("the/exorcism");
-    public static final Identifier NODE_HEALING_PRAYER = EarthTheology.id("the/healing_prayer");
-    public static final Identifier NODE_CALENDAR = EarthTheology.id("the/liturgical_calendar");
-    public static final Identifier NODE_RELICS = EarthTheology.id("the/relics");
-    public static final Identifier NODE_TEMPLE = EarthTheology.id("the/temple");
-    public static final Identifier NODE_ORDINATION = EarthTheology.id("the/ordination");
-    public static final Identifier NODE_REVELATION = EarthTheology.id("the/revelation");
-    public static final Identifier NODE_SANCTUARY_WARD = EarthTheology.id("the/sanctuary_ward");
-    public static final Identifier NODE_PILGRIMAGE = EarthTheology.id("the/pilgrimage");
-    public static final Identifier NODE_MIRACLES = EarthTheology.id("the/miracles");
-    public static final Identifier NODE_MASTERY = EarthTheology.id("the/theology_mastery");
+    public interface LoreHooks {
+        void register(IEventBus modBus);
+        boolean knows(ServerPlayer player, Identifier nodeId);
+        boolean knows(UUID playerId, Identifier nodeId);
+        boolean beginStudy(ServerPlayer player, ItemStack scroll);
+        void attachLoreText(ItemStack stack, Identifier node, String authorName);
+    }
 
-    private TheologyLoreIntegration() {
+    private static final String COMPAT_CLASS = "com.xxsx.earth.theology.compat.TheologyLoreCompat";
+    private static final String CLIENT_COMPAT_CLASS = "com.xxsx.earth.theology.compat.TheologyLoreClientCompat";
+
+    private static volatile Boolean testOverrideLoreLoaded;
+    private static volatile boolean initialized;
+    private static volatile LoreHooks hooks;
+
+    private TheologyLoreIntegration() {}
+
+    static void setTestLoreLoadedOverride(Boolean override) {
+        testOverrideLoreLoaded = override;
+        initialized = false;
+        hooks = null;
+    }
+
+    public static boolean isLoreLoaded() {
+        Boolean ov = testOverrideLoreLoaded;
+        if (ov != null) return ov;
+        try {
+            ModList list = ModList.get();
+            if (list != null) {
+                return list.isLoaded("earth_lore");
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Class.forName("com.xxsx.earth.lore.api.LoreApi", false, TheologyLoreIntegration.class.getClassLoader());
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static LoreHooks resolveHooks() {
+        if (!isLoreLoaded()) {
+            return null;
+        }
+        if (!initialized) {
+            synchronized (TheologyLoreIntegration.class) {
+                if (!initialized) {
+                    try {
+                        Class<?> cls = Class.forName(COMPAT_CLASS, true, TheologyLoreIntegration.class.getClassLoader());
+                        hooks = (LoreHooks) cls.getDeclaredConstructor().newInstance();
+                    } catch (Throwable ignored) {
+                        hooks = null;
+                    }
+                    initialized = true;
+                }
+            }
+        }
+        return hooks;
     }
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(TheologyLoreIntegration::onCommonSetup);
-        NeoForge.EVENT_BUS.addListener(TheologyLoreIntegration::onLoreLearned);
+        LoreHooks h = resolveHooks();
+        if (h != null) {
+            h.register(modBus);
+        }
     }
 
-    private static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            LoreApi.registerCondition("sanctum", (level, pos) ->
-                    SanctumFieldSavedData.get(level).getSanctumAt(level, pos));
-
-            LoreApi.registerGradeAccess(new GradeAccess() {
-                @Override
-                public Optional<Grade> read(ItemStack stack) {
-                    SanctityComponent comp = stack.get(EarthTheology.SANCTITY.get());
-                    return comp == null ? Optional.empty() : Optional.of(comp.grade());
-                }
-
-                @Override
-                public ItemStack write(ItemStack stack, Grade grade) {
-                    SanctityComponent comp = stack.get(EarthTheology.SANCTITY.get());
-                    if (comp != null) {
-                        stack.set(EarthTheology.SANCTITY.get(), new SanctityComponent(grade, comp.sanctumAtMake()));
-                    }
-                    return stack;
-                }
-            });
-        });
+    /** Standalone fallback: all theology nodes are unlocked when earth_lore is absent. */
+    public static boolean knows(ServerPlayer player, Identifier nodeId) {
+        LoreHooks h = resolveHooks();
+        if (h == null) return true;
+        return player != null && h.knows(player, nodeId);
     }
 
-    /**
-     * T-022 / T-PIETY-01 rule 1: when a player learns a node via STUDY from a scripture_scroll
-     * (either held in hand or read on a nearby scripture_lectern), piety +1.
-     */
-    private static void onLoreLearned(LoreLearnedEvent event) {
-        if (event.source() != LoreLearnedEvent.Source.STUDY) {
+    /** Standalone fallback: all theology nodes are unlocked when earth_lore is absent. */
+    public static boolean knows(UUID playerId, Identifier nodeId) {
+        LoreHooks h = resolveHooks();
+        if (h == null) return true;
+        return playerId != null && h.knows(playerId, nodeId);
+    }
+
+    /** When earth_lore is loaded, begins Lore study; when absent, performs standalone meditation (+1 Piety). */
+    public static boolean beginStudy(ServerPlayer player, ItemStack scroll) {
+        if (player == null) return false;
+        LoreHooks h = resolveHooks();
+        if (h != null) {
+            return h.beginStudy(player, scroll);
+        }
+        PietyAttachment piety = player.getData(EarthTheology.PIETY.get());
+        piety.addPiety(1);
+        player.setData(EarthTheology.PIETY.get(), piety);
+        return true;
+    }
+
+    /** Attaches LoreText when earth_lore is loaded, or lightweight CustomData metadata standalone. */
+    public static void attachLoreText(ItemStack stack, Identifier node, String authorName) {
+        if (stack == null || stack.isEmpty()) return;
+        LoreHooks h = resolveHooks();
+        if (h != null) {
+            h.attachLoreText(stack, node, authorName);
             return;
         }
-        ServerPlayer player = event.player();
-        if (isReadingScripture(player, event.node())) {
-            PietyAttachment piety = player.getData(EarthTheology.PIETY.get());
-            piety.addPiety(1);
-            player.setData(EarthTheology.PIETY.get(), piety);
-        }
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        tag.putString("theology_node", node != null ? node.toString() : NODE_PRAYER.toString());
+        tag.putString("theology_author", authorName == null ? "" : authorName);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 
-    private static boolean isReadingScripture(ServerPlayer player, Identifier learnedNode) {
-        for (InteractionHand hand : InteractionHand.values()) {
-            ItemStack held = player.getItemInHand(hand);
-            if (held.is(EarthTheology.SCRIPTURE_SCROLL.get())) {
-                return true;
-            }
+    /** Opens LoreTreeScreen via isolated client compat ONLY when earth_lore is installed. */
+    public static boolean openLoreTreeScreen() {
+        if (!isLoreLoaded()) {
+            return false;
         }
-        // Also check if the player just studied from a scripture_lectern within 6 blocks holding this node
-        var level = player.level();
-        var origin = player.blockPosition();
-        for (int dx = -6; dx <= 6; dx++) {
-            for (int dy = -3; dy <= 3; dy++) {
-                for (int dz = -6; dz <= 6; dz++) {
-                    var p = origin.offset(dx, dy, dz);
-                    if (level.getBlockEntity(p) instanceof TheologyBlockEntities.ScriptureLecternBlockEntity lecternBe) {
-                        ItemStack scroll = lecternBe.scroll();
-                        if (scroll.is(EarthTheology.SCRIPTURE_SCROLL.get())) {
-                            return true;
-                        }
-                    }
-                }
-            }
+        try {
+            Class<?> cls = Class.forName(CLIENT_COMPAT_CLASS, true, TheologyLoreIntegration.class.getClassLoader());
+            return (Boolean) cls.getMethod("openLoreTreeScreen").invoke(null);
+        } catch (Throwable ignored) {
+            return false;
         }
-        return false;
     }
 }
-

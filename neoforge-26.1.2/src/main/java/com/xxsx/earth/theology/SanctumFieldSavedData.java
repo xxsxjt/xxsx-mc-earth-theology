@@ -2,7 +2,6 @@ package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.xxsx.earth.lore.api.LoreApi;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -361,7 +360,7 @@ public final class SanctumFieldSavedData extends SavedData {
         boolean isGeneratedAltar = level.getBlockEntity(center) instanceof TheologyBlockEntities.ShrineAltarBlockEntity altarBe
                 && altarBe.generatedSanctuary();
         boolean ownerKnowsTemple = record.ownerUuid() != null
-                ? LoreApi.knows(record.ownerUuid(), TheologyLoreIntegration.NODE_TEMPLE)
+                ? TheologyLoreIntegration.knows(record.ownerUuid(), TheologyLoreIntegration.NODE_TEMPLE)
                 : isGeneratedAltar;
         boolean templeBonusApplies = templeFormed && ownerKnowsTemple;
         boolean blessed = record.blessedUntil() > level.getGameTime();

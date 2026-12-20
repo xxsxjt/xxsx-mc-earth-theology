@@ -1,8 +1,5 @@
 package com.xxsx.earth.theology;
 
-import com.xxsx.earth.lore.api.Grade;
-import com.xxsx.earth.lore.api.LoreApi;
-import com.xxsx.earth.lore.study.LiteratureItem;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -249,13 +246,13 @@ public final class TheologyItems {
         private static void cycleMode(ServerPlayer player, ItemStack stack) {
             List<Mode> unlocked = new ArrayList<>();
             unlocked.add(Mode.DAILY);
-            if (LoreApi.knows(player, TheologyLoreIntegration.NODE_HEALING_PRAYER)) {
+            if (TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_HEALING_PRAYER)) {
                 unlocked.add(Mode.HEALING);
             }
-            if (LoreApi.knows(player, TheologyLoreIntegration.NODE_REVELATION)) {
+            if (TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_REVELATION)) {
                 unlocked.add(Mode.REVELATION);
             }
-            if (LoreApi.knows(player, TheologyLoreIntegration.NODE_MIRACLES)) {
+            if (TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_MIRACLES)) {
                 unlocked.add(Mode.MIRACLE);
             }
             Mode cur = getMode(stack);
@@ -290,7 +287,7 @@ public final class TheologyItems {
                     return true;
                 }
                 case HEALING -> {
-                    if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_HEALING_PRAYER)) {
+                    if (!TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_HEALING_PRAYER)) {
                         TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
@@ -298,7 +295,7 @@ public final class TheologyItems {
                         TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
-                    Grade bestGrade = consumeBestHolyWater(player);
+                    TheologyGrade bestGrade = consumeBestHolyWater(player);
                     if (bestGrade == null) {
                         TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
@@ -312,7 +309,7 @@ public final class TheologyItems {
                     return true;
                 }
                 case REVELATION -> {
-                    if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_REVELATION)) {
+                    if (!TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_REVELATION)) {
                         TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
@@ -338,7 +335,7 @@ public final class TheologyItems {
                     return true;
                 }
                 case MIRACLE -> {
-                    if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_MIRACLES)) {
+                    if (!TheologyLoreIntegration.knows(player, TheologyLoreIntegration.NODE_MIRACLES)) {
                         TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
@@ -443,8 +440,8 @@ public final class TheologyItems {
                 case HEALING -> {
                     CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
                     String gradeId = tag.getStringOr("heal_grade", "common");
-                    Grade grade = Grade.COMMON;
-                    for (Grade g : Grade.values()) {
+                    TheologyGrade grade = TheologyGrade.COMMON;
+                    for (TheologyGrade g : TheologyGrade.values()) {
                         if (g.id().equalsIgnoreCase(gradeId)) {
                             grade = g;
                             break;
@@ -553,14 +550,14 @@ public final class TheologyItems {
             }
         }
 
-        private static Grade consumeBestHolyWater(ServerPlayer player) {
+        private static TheologyGrade consumeBestHolyWater(ServerPlayer player) {
             int bestSlot = -1;
-            Grade bestGrade = null;
+            TheologyGrade bestGrade = null;
             var inv = player.getInventory();
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack s = inv.getItem(i);
                 if (s.is(EarthTheology.HOLY_WATER.get())) {
-                    Grade g = s.getOrDefault(EarthTheology.SANCTITY.get(), SanctityComponent.DEFAULT).grade();
+                    TheologyGrade g = s.getOrDefault(EarthTheology.SANCTITY.get(), SanctityComponent.DEFAULT).grade();
                     if (bestGrade == null || g.ordinal() > bestGrade.ordinal()) {
                         bestGrade = g;
                         bestSlot = i;
@@ -706,7 +703,7 @@ public final class TheologyItems {
             super(properties);
         }
 
-        public static ItemStack create(Grade grade, int sanctumAtMake) {
+        public static ItemStack create(TheologyGrade grade, int sanctumAtMake) {
             ItemStack stack = new ItemStack(EarthTheology.HOLY_WATER.get());
             stack.set(EarthTheology.SANCTITY.get(), new SanctityComponent(grade, sanctumAtMake));
             return stack;
@@ -1156,38 +1153,36 @@ public final class TheologyItems {
         }
     }
 
-    /** T-022 scripture_scroll. */
-    public static final class ScriptureScrollItem extends LiteratureItem {
+    /** T-022 scripture_scroll (standalone Item; delegates to optional earth_lore study when present). */
+    public static final class ScriptureScrollItem extends Item {
         public ScriptureScrollItem(Properties properties) {
-            super(properties, false);
+            super(properties);
         }
 
         public static ItemStack create(Identifier node, String authorName) {
             ItemStack stack = new ItemStack(EarthTheology.SCRIPTURE_SCROLL.get());
-            stack.set(com.xxsx.earth.lore.registry.LoreContent.LORE_TEXT.get(),
-                    new com.xxsx.earth.lore.data.LoreText(
-                            List.of(node),
-                            TheologyLoreIntegration.DISCIPLINE_THE,
-                            "earth_theology:scripture_scroll",
-                            Optional.empty(),
-                            authorName == null ? "" : authorName,
-                            0
-                    ));
+            TheologyLoreIntegration.attachLoreText(stack, node, authorName);
             return stack;
         }
 
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
-            InteractionResult res = super.use(level, player, hand);
-            if (res.consumesAction()) {
-                if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer sp) {
-                    serverLevel.playSound(null, sp.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.75F, 1.05F);
-                    serverLevel.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.55F, 1.2F);
-                    TheologyBlocks.emitSacredParticles(serverLevel, sp.blockPosition(), 4, 2, 4);
+            ItemStack stack = player.getItemInHand(hand);
+            if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer sp) {
+                if (!TheologyLoreIntegration.beginStudy(sp, stack)) {
+                    TheologyBlocks.playRejectCue(serverLevel, sp.blockPosition());
+                    return InteractionResult.FAIL;
                 }
+                if (!TheologyLoreIntegration.isLoreLoaded()) {
+                    sp.addEffect(new MobEffectInstance(EarthTheology.SERENITY, 240, 0, false, true, true));
+                    sp.getCooldowns().addCooldown(stack, 100);
+                }
+                serverLevel.playSound(null, sp.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.75F, 1.05F);
+                serverLevel.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.55F, 1.2F);
+                TheologyBlocks.emitSacredParticles(serverLevel, sp.blockPosition(), 4, 2, 4);
                 return InteractionResult.SUCCESS;
             }
-            return res;
+            return InteractionResult.SUCCESS;
         }
     }
 }

@@ -1,7 +1,6 @@
 package com.xxsx.earth.theology.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.xxsx.earth.lore.client.LoreTreeScreen;
 import com.xxsx.earth.theology.EarthTheology;
 import com.xxsx.earth.theology.PewSeatEntity;
 import com.xxsx.earth.theology.TheologyAltarMenu;
@@ -95,7 +94,7 @@ public final class EarthTheologyClient {
         Minecraft minecraft = Minecraft.getInstance();
         while (OPEN_THEOLOGY_KEY.consumeClick()) {
             if (minecraft.player != null && minecraft.screen == null) {
-                minecraft.setScreen(new LoreTreeScreen(TheologyLoreIntegration.DISCIPLINE_THE));
+                TheologyLoreIntegration.openLoreTreeScreen();
             }
         }
         LocalPlayer player = minecraft.player;

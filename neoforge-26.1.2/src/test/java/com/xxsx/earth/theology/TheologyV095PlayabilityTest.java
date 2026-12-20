@@ -146,7 +146,7 @@ class TheologyV095PlayabilityTest {
 
         // earth_lore required dependency preserved untouched
         String toml = Files.readString(Path.of("src/main/resources/META-INF/neoforge.mods.toml"), StandardCharsets.UTF_8);
-        assertTrue(toml.contains("modId=\"earth_lore\"\ntype=\"required\""));
+        assertTrue(toml.contains("modId=\"earth_lore\"\ntype=\"optional\""));
 
         // Gated recipes preserved
         long gatedCount;

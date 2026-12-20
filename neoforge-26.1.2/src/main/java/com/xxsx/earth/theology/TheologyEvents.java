@@ -274,7 +274,7 @@ public final class TheologyEvents {
             var prof = villager.getVillagerData().profession();
             if (prof.is(EarthTheology.PRIEST.getId())) {
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.INCENSE.get(), 2));
-                villager.spawnAtLocation(serverLevel, TheologyItems.HolyWaterItem.create(com.xxsx.earth.lore.api.Grade.COMMON, 20));
+                villager.spawnAtLocation(serverLevel, TheologyItems.HolyWaterItem.create(TheologyGrade.COMMON, 20));
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.PRAYER_CANDLE_ITEM.get(), 2));
             } else if (prof.is(EarthTheology.SCRIBE.getId())) {
                 villager.spawnAtLocation(serverLevel, new ItemStack(EarthTheology.BLANK_SCROLL.get(), 2));
@@ -441,9 +441,9 @@ public final class TheologyEvents {
                 if (!sp.getAbilities().instabuild) {
                     held.shrink(1);
                 }
-                var node = !com.xxsx.earth.lore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_PRAYER)
+                var node = !TheologyLoreIntegration.knows(sp, TheologyLoreIntegration.NODE_PRAYER)
                         ? TheologyLoreIntegration.NODE_PRAYER
-                        : (!com.xxsx.earth.lore.api.LoreApi.knows(sp, TheologyLoreIntegration.NODE_SANCTUM)
+                        : (!TheologyLoreIntegration.knows(sp, TheologyLoreIntegration.NODE_SANCTUM)
                                 ? TheologyLoreIntegration.NODE_SANCTUM
                                 : TheologyLoreIntegration.NODE_SCRIPTURES);
                 ItemStack scroll = TheologyItems.ScriptureScrollItem.create(node, "Scribe");
@@ -616,7 +616,7 @@ public final class TheologyEvents {
                 offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(EarthTheology.FEAST_CALENDAR.get(), 1), 12, 10, 0.05F));
             }
             case 4 -> {
-                ItemStack hw = TheologyItems.HolyWaterItem.create(com.xxsx.earth.lore.api.Grade.COMMON, 20);
+                ItemStack hw = TheologyItems.HolyWaterItem.create(TheologyGrade.COMMON, 20);
                 hw.setCount(2);
                 offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), hw, 12, 15, 0.05F));
             }

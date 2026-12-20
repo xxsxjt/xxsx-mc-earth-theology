@@ -1,6 +1,5 @@
 package com.xxsx.earth.theology;
 
-import com.xxsx.earth.lore.api.Grade;
 
 /**
  * Pure numeric and rule calculations for Earth: Theology (18 册 §1–§9).
@@ -103,31 +102,31 @@ public final class TheologyMath {
     }
 
     /** T-006 holy water grade from altar sanctum value (before knowledge cap). */
-    public static Grade rawHolyWaterGrade(int sanctumValue) {
+    public static TheologyGrade rawHolyWaterGrade(int sanctumValue) {
         if (sanctumValue >= 80) {
-            return Grade.HEIRLOOM;
+            return TheologyGrade.HEIRLOOM;
         }
         if (sanctumValue >= 60) {
-            return Grade.MASTERWORK;
+            return TheologyGrade.MASTERWORK;
         }
         if (sanctumValue >= 40) {
-            return Grade.FINE;
+            return TheologyGrade.FINE;
         }
         if (sanctumValue >= 20) {
-            return Grade.COMMON;
+            return TheologyGrade.COMMON;
         }
-        return Grade.CRUDE;
+        return TheologyGrade.CRUDE;
     }
 
     /** T-006 holy water grade after applying K-THE-06 and K-THE-17 soft/cap rules. */
-    public static Grade resolveHolyWaterGrade(int sanctumValue, boolean knowsHolyWater, boolean knowsMastery) {
-        Grade raw = rawHolyWaterGrade(sanctumValue);
-        Grade cap = !knowsHolyWater ? Grade.COMMON : (knowsMastery ? Grade.HEIRLOOM : Grade.MASTERWORK);
+    public static TheologyGrade resolveHolyWaterGrade(int sanctumValue, boolean knowsHolyWater, boolean knowsMastery) {
+        TheologyGrade raw = rawHolyWaterGrade(sanctumValue);
+        TheologyGrade cap = !knowsHolyWater ? TheologyGrade.COMMON : (knowsMastery ? TheologyGrade.HEIRLOOM : TheologyGrade.MASTERWORK);
         return raw.min(cap);
     }
 
     /** T-006 multiplier for holy water grade: crude 0.5, common 1.0, fine 1.25, masterwork 1.5, heirloom 2.0. */
-    public static float holyWaterMultiplier(Grade grade) {
+    public static float holyWaterMultiplier(TheologyGrade grade) {
         if (grade == null) {
             return 1.0F;
         }
@@ -163,17 +162,17 @@ public final class TheologyMath {
     }
 
     /** T-EXORCISM-01 undead magic damage: 8 * multiplier. */
-    public static float computeExorcismDamage(Grade grade) {
+    public static float computeExorcismDamage(TheologyGrade grade) {
         return 8.0F * holyWaterMultiplier(grade);
     }
 
     /** T-006 direct undead splash damage: 4 * multiplier. */
-    public static float computeHolyWaterSplashDamage(Grade grade) {
+    public static float computeHolyWaterSplashDamage(TheologyGrade grade) {
         return 4.0F * holyWaterMultiplier(grade);
     }
 
     /** T-HEAL-01 healing prayer amount: (4 + piety / 10) * multiplier. */
-    public static float computeHealingPrayerAmount(int piety, Grade grade) {
+    public static float computeHealingPrayerAmount(int piety, TheologyGrade grade) {
         int base = 4 + (clampPiety(piety) / 10);
         return (float) base * holyWaterMultiplier(grade);
     }

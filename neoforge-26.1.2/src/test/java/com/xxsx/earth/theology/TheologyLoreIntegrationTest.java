@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.xxsx.earth.lore.api.Grade;
 import com.xxsx.earth.lore.core.CarrierForms;
 import com.xxsx.earth.lore.core.Gate;
 import com.xxsx.earth.lore.core.GraphValidator;
@@ -79,10 +78,10 @@ class TheologyLoreIntegrationTest {
         assertEquals(58, TheologyMath.computeSanctumValue(1, 5, 0, 2, 0, 0, 0, 0, false, true, 0.0D));
 
         // earth_theo_holy_water_grade: sanctum 45 -> fine if knows K-THE-06, common if not
-        assertEquals(Grade.FINE, TheologyMath.resolveHolyWaterGrade(45, true, false));
-        assertEquals(Grade.COMMON, TheologyMath.resolveHolyWaterGrade(45, false, false));
-        assertEquals(Grade.MASTERWORK, TheologyMath.resolveHolyWaterGrade(85, true, false));
-        assertEquals(Grade.HEIRLOOM, TheologyMath.resolveHolyWaterGrade(85, true, true));
+        assertEquals(TheologyGrade.FINE, TheologyMath.resolveHolyWaterGrade(45, true, false));
+        assertEquals(TheologyGrade.COMMON, TheologyMath.resolveHolyWaterGrade(45, false, false));
+        assertEquals(TheologyGrade.MASTERWORK, TheologyMath.resolveHolyWaterGrade(85, true, false));
+        assertEquals(TheologyGrade.HEIRLOOM, TheologyMath.resolveHolyWaterGrade(85, true, true));
 
         // earth_theo_offering_daily: two trays on ordinary day cap at 3 total piety
         int firstGain = TheologyMath.computeOfferingPietyGain(2, 0, false, true);
@@ -92,9 +91,9 @@ class TheologyLoreIntegrationTest {
         assertEquals(3, firstGain + secondGain);
 
         // earth_theo_exorcism: common holy water -> 8.0 magic damage
-        assertEquals(8.0F, TheologyMath.computeExorcismDamage(Grade.COMMON), 1e-5F);
+        assertEquals(8.0F, TheologyMath.computeExorcismDamage(TheologyGrade.COMMON), 1e-5F);
         // earth_theo_heal: piety 20, common holy water -> (4 + 20/10) * 1.0 = 6.0 HP
-        assertEquals(6.0F, TheologyMath.computeHealingPrayerAmount(20, Grade.COMMON), 1e-5F);
+        assertEquals(6.0F, TheologyMath.computeHealingPrayerAmount(20, TheologyGrade.COMMON), 1e-5F);
         // earth_theo_pilgrimage: horizontal distance >= 512
         assertFalse(TheologyMath.meetsPilgrimDistance(0, 0, 300, 300));
         assertTrue(TheologyMath.meetsPilgrimDistance(0, 0, 512, 0));

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "earth_lore"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:gold_ingot",
+    "earth_theology:holy_water"
+  ],
+  "result": {
+    "id": "earth_theology:ward_charm",
+    "count": 1
+  }
+}

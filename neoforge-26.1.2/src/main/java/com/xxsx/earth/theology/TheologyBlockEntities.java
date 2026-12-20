@@ -1,6 +1,5 @@
 package com.xxsx.earth.theology;
 
-import com.xxsx.earth.lore.api.LoreApi;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -209,7 +208,7 @@ public final class TheologyBlockEntities {
                         }
                     }
                     boolean knowsConsecration = be.ownerUuid != null
-                            && LoreApi.knows(be.ownerUuid, TheologyLoreIntegration.NODE_HOLY_WATER);
+                            && TheologyLoreIntegration.knows(be.ownerUuid, TheologyLoreIntegration.NODE_HOLY_WATER);
                     boolean feast = TheologyMath.isFeastDay(serverLevel.getDefaultClockTime());
                     int effectiveSanctum = be.cachedSanctum + (hasCatalyst ? 10 : 0);
                     var grade = TheologyMath.resolveHolyWaterGrade(effectiveSanctum, knowsConsecration, feast);
@@ -613,7 +612,7 @@ public final class TheologyBlockEntities {
                 beneficiary = level.getServer().getPlayerList().getPlayer(ownerUuid);
             }
             UUID targetId = beneficiary != null ? beneficiary.getUUID() : ownerUuid;
-            boolean knowsOfferings = targetId != null && LoreApi.knows(targetId, TheologyLoreIntegration.NODE_OFFERINGS);
+            boolean knowsOfferings = targetId != null && TheologyLoreIntegration.knows(targetId, TheologyLoreIntegration.NODE_OFFERINGS);
             if (beneficiary != null) {
                 PietyAttachment piety = beneficiary.getData(EarthTheology.PIETY.get());
                 long today = TheologyMath.gameDay(level.getDefaultClockTime());

@@ -1,7 +1,6 @@
 package com.xxsx.earth.theology;
 
 import com.mojang.serialization.Codec;
-import com.xxsx.earth.lore.api.Grade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -394,7 +393,7 @@ public final class TheologySanctuaryFeature extends Feature<NoneFeatureConfigura
             level.setBlock(barrelPos, Blocks.BARREL.defaultBlockState(), FLAGS);
             if (level.getBlockEntity(barrelPos) instanceof RandomizableContainerBlockEntity barrel) {
                 barrel.setItem(0, new ItemStack(EarthTheology.INCENSE.get(), 6));
-                barrel.setItem(1, TheologyItems.HolyWaterItem.create(Grade.FINE, 45));
+                barrel.setItem(1, TheologyItems.HolyWaterItem.create(TheologyGrade.FINE, 45));
                 barrel.setItem(2, new ItemStack(EarthTheology.BLANK_SCROLL.get(), 4));
                 barrel.setItem(3, new ItemStack(EarthTheology.PRAYER_CANDLE_ITEM.get(), 4));
                 barrel.setItem(4, TheologyItems.ScriptureScrollItem.create(TheologyLoreIntegration.NODE_SCRIPTURES, "Abbot"));
