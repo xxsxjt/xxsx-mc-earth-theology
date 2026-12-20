@@ -26,6 +26,8 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -69,6 +71,9 @@ public final class EarthTheology {
             DeferredRegister.create(Registries.VILLAGER_PROFESSION, MODID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
+    public static final DeferredHolder<MenuType<?>, MenuType<TheologyAltarMenu>> ALTAR_MENU =
+            MENUS.register("shrine_altar", () -> new MenuType<>(TheologyAltarMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final DeferredHolder<Feature<?>, TheologySanctuaryFeature> WAYSIDE_SHRINE_FEATURE =
@@ -354,6 +359,7 @@ public final class EarthTheology {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);
+        MENUS.register(modBus);
         ENTITY_TYPES.register(modBus);
         MOB_EFFECTS.register(modBus);
         POI_TYPES.register(modBus);

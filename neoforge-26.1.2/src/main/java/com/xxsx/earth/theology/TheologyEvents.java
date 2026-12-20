@@ -420,7 +420,7 @@ public final class TheologyEvents {
                 long last = sp.getPersistentData().getLongOr("EarthTheologyPriestMinistryTick", -1000L);
                 boolean offeredIncense = held.is(EarthTheology.INCENSE.get());
                 if (!offeredIncense && now - last < 160L) {
-                    sp.sendOverlayMessage(TheologyBlocks.failMsg("cooldown"));
+                    TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                     event.setCancellationResult(InteractionResult.FAIL);
                     event.setCanceled(true);
                     return;

@@ -84,18 +84,18 @@ public final class TheologyPantheonRuntime {
 
         Component pantheonName = Component.translatable(target.nameLangKey());
         if (eval.requiresReconciliation()) {
-            player.sendSystemMessage(Component.translatable(
+            player.sendOverlayMessage(Component.translatable(
                     "theology.earth_theology.covenant.attuned_tension",
                     pantheonName,
                     cov.doctrinalTension()
-            ).withStyle(ChatFormatting.YELLOW), true);
+            ).withStyle(ChatFormatting.YELLOW));
         } else {
             player.addEffect(new MobEffectInstance(EarthTheology.BLESSED, 600, 0, false, true, true));
-            player.sendSystemMessage(Component.translatable(
+            player.sendOverlayMessage(Component.translatable(
                     "theology.earth_theology.covenant.attuned",
                     pantheonName,
                     eval.pietyDelta()
-            ).withStyle(ChatFormatting.GOLD), true);
+            ).withStyle(ChatFormatting.GOLD));
         }
         return true;
     }
@@ -137,8 +137,8 @@ public final class TheologyPantheonRuntime {
 
         level.playSound(null, altarPos, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 1.2F, 0.85F);
         TheologyBlocks.emitSacredParticles(level, altarPos, 18, 12, 16);
-        player.sendSystemMessage(Component.translatable("theology.earth_theology.trial.abyssal_summoned")
-                .withStyle(ChatFormatting.AQUA), true);
+        player.sendOverlayMessage(Component.translatable("theology.earth_theology.trial.abyssal_summoned")
+                .withStyle(ChatFormatting.AQUA));
         return true;
     }
 
@@ -183,16 +183,16 @@ public final class TheologyPantheonRuntime {
             killer.addEffect(new MobEffectInstance(EarthTheology.BLESSED, 1200, 1, false, true, true));
             killer.addEffect(new MobEffectInstance(EarthTheology.SERENITY, 1200, 0, false, true, true));
             level.playSound(null, victim.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.9F, 1.05F);
-            killer.sendSystemMessage(Component.translatable(
+            killer.sendOverlayMessage(Component.translatable(
                     "theology.earth_theology.calamity.boss_consecrated",
                     Component.translatable("calamity.earth_theology." + consecration.calamityKey()),
                     consecration.pietyReward()
-            ).withStyle(ChatFormatting.GOLD), false);
+            ).withStyle(ChatFormatting.GOLD));
         } else {
-            killer.sendSystemMessage(Component.translatable(
+            killer.sendOverlayMessage(Component.translatable(
                     "theology.earth_theology.calamity.foe_consecrated",
                     consecration.pietyReward()
-            ).withStyle(ChatFormatting.AQUA), true);
+            ).withStyle(ChatFormatting.AQUA));
         }
     }
 

@@ -30,6 +30,10 @@ public final class TheologyJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(TheologyConsecrationJeiCategory.TYPE, TheologyConsecrationCatalog.all());
         registration.addItemStackInfo(
+                new ItemStack(EarthTheology.SHRINE_ALTAR.get()),
+                Component.translatable("jei.earth_theology.info.shrine_altar").withStyle(ChatFormatting.GOLD)
+        );
+        registration.addItemStackInfo(
                 new ItemStack(EarthTheology.COVENANT_OBELISK.get()),
                 Component.translatable("jei.earth_theology.info.covenant_obelisk").withStyle(ChatFormatting.GOLD)
         );

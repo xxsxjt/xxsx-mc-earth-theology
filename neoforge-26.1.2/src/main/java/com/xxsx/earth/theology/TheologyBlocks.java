@@ -70,6 +70,16 @@ public final class TheologyBlocks {
         return Component.translatable("theology.earth_theology.fail." + code).withStyle(ChatFormatting.RED);
     }
 
+    public static boolean isWaterBottle(ItemStack stack) {
+        return ShrineAltarBlock.isWaterBottle(stack);
+    }
+
+    /** Subtle tactile audio + smoke cue replacing spammy failure overlay popups (v0.9.5). */
+    public static void playRejectCue(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.45F, 0.72F);
+        level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5D, pos.getY() + 0.9D, pos.getZ() + 0.5D, 3, 0.15D, 0.1D, 0.15D, 0.01D);
+    }
+
     public static void emitSacredParticles(ServerLevel level, BlockPos pos, int endRodCount, int waxOnCount, int glowCount) {
         double cx = pos.getX() + 0.5D;
         double cy = pos.getY() + 0.65D;
@@ -125,7 +135,7 @@ public final class TheologyBlocks {
                 }
                 boolean registered = SanctumFieldSavedData.get(serverLevel).tryRegisterAltar(serverLevel, pos, owner);
                 if (!registered && placer instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(failMsg("altar_too_close"));
+                    playRejectCue(serverLevel, pos);
                 }
             }
         }
@@ -163,6 +173,12 @@ public final class TheologyBlocks {
             if (player.isShiftKeyDown() && stack.is(EarthTheology.INCENSE.get())) {
                 return performBlessing(serverLevel, pos, serverPlayer, hand, stack, altarBe, field, recordOpt);
             }
+            if (stack.is(EarthTheology.INCENSE.get()) && altarBe.tryDirectFeed(stack, serverPlayer.getAbilities().instabuild)) {
+                serverPlayer.swing(hand, true);
+                serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.65F, 1.2F);
+                emitSacredParticles(serverLevel, pos, 4, 2, 4);
+                return InteractionResult.SUCCESS;
+            }
             if (isWaterBottle(stack)) {
                 return makeHolyWater(serverLevel, pos, serverPlayer, hand, stack, altarBe, field, recordOpt);
             }
@@ -182,19 +198,17 @@ public final class TheologyBlocks {
                     long now = sl.getGameTime();
                     long until = sp.getPersistentData().getLongOr("earth_theology_sanctuary_cd", 0L);
                     if (now < until) {
-                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_cooldown", Math.max(1L, (until - now + 19L) / 20L)));
+                        playRejectCue(sl, pos);
                         return InteractionResult.SUCCESS;
                     }
                     int sanctum = SanctumFieldSavedData.get(sl).getSanctumAt(sl, pos);
                     if (sanctum < 12) {
-                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_need_sanctum", sanctum, 12));
-                        sl.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.5F, 0.75F);
+                        playRejectCue(sl, pos);
                         return InteractionResult.SUCCESS;
                     }
                     PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
                     if (piety.value() < 15) {
-                        sp.sendOverlayMessage(Component.translatable("message.earth_theology.sanctuary_need_piety", piety.value(), 15));
-                        sl.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.5F, 0.75F);
+                        playRejectCue(sl, pos);
                         return InteractionResult.SUCCESS;
                     }
                     piety.addPiety(-15);
@@ -230,32 +244,24 @@ public final class TheologyBlocks {
                     }
                 }
                 if (recordOpt.isEmpty()) {
-                    serverPlayer.sendOverlayMessage(failMsg("altar_too_close"));
-                    return InteractionResult.FAIL;
+                    playRejectCue(serverLevel, pos);
+                    if (level.getBlockEntity(pos) instanceof TheologyBlockEntities.ShrineAltarBlockEntity altarBe) {
+                        serverPlayer.openMenu(altarBe);
+                    }
+                    return InteractionResult.SUCCESS;
                 }
                 SanctumFieldSavedData.AltarRecord record = recordOpt.get();
                 if (record.ownerUuid() == null) {
                     record.setOwnerUuid(serverPlayer.getUUID());
-                    if (level.getBlockEntity(pos) instanceof TheologyBlockEntities.ShrineAltarBlockEntity altarBe && altarBe.ownerUuid() == null) {
-                        altarBe.setOwnerUuid(serverPlayer.getUUID());
-                    }
                 }
                 SanctumFieldSavedData.ScanBreakdown scan = field.rescanAltar(serverLevel, record);
-                serverPlayer.sendSystemMessage(Component.translatable(
-                        "theology.earth_theology.altar.status",
-                        scan.total(),
-                        scan.litCandles() * 2,
-                        scan.litCensers() * 5,
-                        scan.scrollLecterns() * 4,
-                        scan.pews(),
-                        scan.bells() * 3,
-                        scan.filledReliquaries() * 6,
-                        scan.activeWardStones() * 4,
-                        scan.blessed() ? 5 : 0,
-                        scan.templeBonusApplies() ? TheologyMath.TEMPLE_BONUS : 0,
-                        String.format(java.util.Locale.ROOT, "%.1f", scan.desecration()),
-                        Component.translatable(scan.templeFormed() ? "theology.earth_theology.altar.temple_yes" : "theology.earth_theology.altar.temple_no")
-                ).withStyle(ChatFormatting.GOLD));
+                if (level.getBlockEntity(pos) instanceof TheologyBlockEntities.ShrineAltarBlockEntity altarBe) {
+                    if (altarBe.ownerUuid() == null) {
+                        altarBe.setOwnerUuid(serverPlayer.getUUID());
+                    }
+                    altarBe.refreshTelemetryForPlayer(serverLevel, serverPlayer, scan);
+                    serverPlayer.openMenu(altarBe);
+                }
                 serverPlayer.swing(InteractionHand.MAIN_HAND, true);
                 serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7F, 1.1F);
                 emitSacredParticles(serverLevel, pos, 4, 2, 4);
@@ -264,7 +270,7 @@ public final class TheologyBlocks {
             return InteractionResult.SUCCESS;
         }
 
-        private static boolean isWaterBottle(ItemStack stack) {
+    public static boolean isWaterBottle(ItemStack stack) {
             if (!stack.is(Items.POTION)) {
                 return false;
             }
@@ -283,12 +289,12 @@ public final class TheologyBlocks {
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt
         ) {
             if (altarBe.waterCooldown() > 0) {
-                player.sendOverlayMessage(failMsg("cooldown"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             int sanctum = recordOpt.map(r -> field.rescanAltar(level, r).total()).orElse(0);
             if (sanctum < 10) {
-                player.sendOverlayMessage(failMsg("sanctum_low"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             boolean knowsHolyWater = LoreApi.knows(player, TheologyLoreIntegration.NODE_HOLY_WATER);
@@ -323,20 +329,20 @@ public final class TheologyBlocks {
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt
         ) {
             if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_BLESSINGS)) {
-                player.sendOverlayMessage(failMsg("lore_locked"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             if (altarBe.blessCooldown() > 0) {
-                player.sendOverlayMessage(failMsg("cooldown"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             int sanctum = recordOpt.map(r -> field.rescanAltar(level, r).total()).orElse(0);
             if (sanctum < 20) {
-                player.sendOverlayMessage(failMsg("sanctum_low"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             if (incenseStack.isEmpty() || !incenseStack.is(EarthTheology.INCENSE.get())) {
-                player.sendOverlayMessage(failMsg("no_incense"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             if (!player.getAbilities().instabuild) {
@@ -374,11 +380,11 @@ public final class TheologyBlocks {
                 Optional<SanctumFieldSavedData.AltarRecord> recordOpt
         ) {
             if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_EXORCISM)) {
-                player.sendOverlayMessage(failMsg("lore_locked"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             if (altarBe.exorcismCooldown() > 0) {
-                player.sendOverlayMessage(failMsg("cooldown"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             boolean hasLitCenser = false;
@@ -396,7 +402,7 @@ public final class TheologyBlocks {
                 }
             }
             if (!hasLitCenser) {
-                player.sendOverlayMessage(failMsg("no_censer"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             SanctityComponent sanctity = holyWaterStack.getOrDefault(EarthTheology.SANCTITY.get(), SanctityComponent.DEFAULT);
@@ -440,7 +446,7 @@ public final class TheologyBlocks {
         ) {
             int sanctum = recordOpt.map(r -> field.rescanAltar(level, r).total()).orElse(0);
             if (sanctum < 10) {
-                player.sendOverlayMessage(failMsg("sanctum_low"));
+                playRejectCue(level, pos);
                 return InteractionResult.FAIL;
             }
             if (!player.getAbilities().instabuild) {
@@ -584,7 +590,7 @@ public final class TheologyBlocks {
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
                 StudyResult result = LoreApi.beginStudy(serverPlayer, scroll);
                 if (!result.started()) {
-                    serverPlayer.sendOverlayMessage(Component.translatable("lore.earth_lore.fail." + result.failCode()).withStyle(ChatFormatting.RED));
+                    playRejectCue(serverLevel, pos);
                     return InteractionResult.FAIL;
                 }
                 serverPlayer.swing(InteractionHand.MAIN_HAND, true);
@@ -637,8 +643,8 @@ public final class TheologyBlocks {
                 if (level.getBlockEntity(pos) instanceof TheologyBlockEntities.OfferingTrayBlockEntity trayBe && placer instanceof Player p) {
                     trayBe.setOwnerUuid(p.getUUID());
                 }
-                if (SanctumFieldSavedData.get(serverLevel).nearestAltar(pos, 4).isEmpty() && placer instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(failMsg("no_altar"));
+                if (SanctumFieldSavedData.get(serverLevel).nearestAltar(pos, 4).isEmpty()) {
+                    playRejectCue(serverLevel, pos);
                 }
             }
         }
@@ -652,16 +658,12 @@ public final class TheologyBlocks {
                 return InteractionResult.PASS;
             }
             if (!TheologyTags.isOffering(stack)) {
-                if (player instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(failMsg("not_offering"));
-                }
+                if (level instanceof ServerLevel sl) playRejectCue(sl, pos);
                 return InteractionResult.FAIL;
             }
             if (level instanceof ServerLevel serverLevel) {
                 if (!trayBe.insertStack(stack)) {
-                    if (player instanceof ServerPlayer sp) {
-                        sp.sendOverlayMessage(failMsg("full"));
-                    }
+                    playRejectCue(serverLevel, pos);
                     return InteractionResult.FAIL;
                 }
                 if (trayBe.ownerUuid() == null) {
@@ -678,6 +680,16 @@ public final class TheologyBlocks {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof TheologyBlockEntities.OfferingTrayBlockEntity trayBe) {
+                if (player.isShiftKeyDown() && player instanceof ServerPlayer sp) {
+                    int gained = trayBe.settleImmediate(serverLevel, sp);
+                    if (gained >= 0) {
+                        sp.sendOverlayMessage(Component.translatable("theology.earth_theology.offering.settled", gained).withStyle(ChatFormatting.GOLD));
+                        sp.swing(InteractionHand.MAIN_HAND, true);
+                        return InteractionResult.SUCCESS;
+                    }
+                    playRejectCue(serverLevel, pos);
+                    return InteractionResult.CONSUME;
+                }
                 ItemStack taken = trayBe.removeLastStack();
                 if (!taken.isEmpty()) {
                     if (!player.getInventory().add(taken)) {
@@ -756,6 +768,22 @@ public final class TheologyBlocks {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof TheologyBlockEntities.CenserBlockEntity be) {
+                if (player.isShiftKeyDown() && player instanceof ServerPlayer sp) {
+                    if (be.burnTicks() > 0) {
+                        AABB aura = new AABB(pos).inflate(8.0D);
+                        for (LivingEntity ally : serverLevel.getEntitiesOfClass(LivingEntity.class, aura, e -> e instanceof Player || e instanceof Villager)) {
+                            ally.addEffect(new MobEffectInstance(EarthTheology.SERENITY, 300, 0, false, true, true));
+                        }
+                        int secs = Math.max(1, (be.burnTicks() + 19) / 20);
+                        sp.sendOverlayMessage(Component.translatable("theology.earth_theology.censer.pulse", secs).withStyle(ChatFormatting.GOLD));
+                        serverLevel.playSound(null, pos, EarthTheology.SOUND_CENSER_BURN.get(), SoundSource.BLOCKS, 0.85F, 1.15F);
+                        emitSacredParticles(serverLevel, pos, 8, 6, 8);
+                        sp.swing(InteractionHand.MAIN_HAND, true);
+                        return InteractionResult.SUCCESS;
+                    }
+                    playRejectCue(serverLevel, pos);
+                    return InteractionResult.CONSUME;
+                }
                 ItemStack cur = be.incenseStack();
                 if (!cur.isEmpty()) {
                     ItemStack taken = cur.copy();
@@ -867,9 +895,7 @@ public final class TheologyBlocks {
             if (stack.is(EarthTheology.RELIC.get())) {
                 if (level.getBlockEntity(pos) instanceof TheologyBlockEntities.ReliquaryBlockEntity be) {
                     if (!be.relic().isEmpty()) {
-                        if (player instanceof ServerPlayer sp) {
-                            sp.sendOverlayMessage(failMsg("occupied"));
-                        }
+                        if (level instanceof ServerLevel sl) playRejectCue(sl, pos);
                         return InteractionResult.FAIL;
                     }
                     if (level instanceof ServerLevel serverLevel) {
@@ -910,9 +936,7 @@ public final class TheologyBlocks {
                     return InteractionResult.SUCCESS;
                 }
                 if (be.ownerUuid() != null && !be.ownerUuid().equals(player.getUUID())) {
-                    if (player instanceof ServerPlayer sp) {
-                        sp.sendOverlayMessage(failMsg("not_owner"));
-                    }
+                    playRejectCue(serverLevel, pos);
                     return InteractionResult.FAIL;
                 }
                 ItemStack taken = be.relic().copy();
@@ -942,8 +966,8 @@ public final class TheologyBlocks {
             super.setPlacedBy(level, pos, state, placer, stack);
             if (level instanceof ServerLevel serverLevel) {
                 SanctumFieldSavedData field = SanctumFieldSavedData.get(serverLevel);
-                if (field.nearestAltar(pos, TheologyMath.ALTAR_REACH).isEmpty() && placer instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(failMsg("no_altar"));
+                if (field.nearestAltar(pos, TheologyMath.ALTAR_REACH).isEmpty()) {
+                    playRejectCue(serverLevel, pos);
                 } else {
                     field.rescanNearbyAltars(serverLevel, pos);
                 }
@@ -956,22 +980,24 @@ public final class TheologyBlocks {
                 SanctumFieldSavedData field = SanctumFieldSavedData.get(serverLevel);
                 Optional<SanctumFieldSavedData.AltarRecord> near = field.nearestAltar(pos, TheologyMath.ALTAR_REACH);
                 if (near.isEmpty()) {
-                    sp.sendOverlayMessage(failMsg("no_altar"));
+                    playRejectCue(serverLevel, pos);
                     return InteractionResult.FAIL;
                 }
                 SanctumFieldSavedData.AltarRecord altar = near.get();
                 List<String> fails = field.checkTempleFormation(serverLevel, altar.pos());
                 field.rescanAltar(serverLevel, altar);
                 if (fails.isEmpty()) {
-                    sp.sendSystemMessage(Component.translatable("theology.earth_theology.temple.formed").withStyle(ChatFormatting.GOLD));
+                    sp.sendOverlayMessage(Component.translatable("theology.earth_theology.temple.formed").withStyle(ChatFormatting.GOLD));
                     serverLevel.playSound(null, pos, EarthTheology.SOUND_TEMPLE_FORMED.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
                     serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.9F, 1.05F);
                     serverLevel.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 1.0F, 1.0F);
                     emitSacredParticles(serverLevel, pos, 18, 12, 16);
                 } else {
-                    for (String code : fails) {
-                        sp.sendSystemMessage(failMsg(code));
-                    }
+                    sp.sendOverlayMessage(Component.translatable(
+                            "theology.earth_theology.temple.incomplete",
+                            Component.translatable("theology.earth_theology.fail." + fails.get(0)),
+                            fails.size()
+                    ).withStyle(ChatFormatting.YELLOW));
                     serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.7F, 0.9F);
                     emitSacredParticles(serverLevel, pos, 2, 0, 4);
                 }
@@ -1015,8 +1041,8 @@ public final class TheologyBlocks {
         public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
             super.setPlacedBy(level, pos, state, placer, stack);
             if (level instanceof ServerLevel serverLevel) {
-                if (SanctumFieldSavedData.get(serverLevel).nearestAltar(pos, TheologyMath.ALTAR_REACH).isEmpty() && placer instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(failMsg("no_altar"));
+                if (SanctumFieldSavedData.get(serverLevel).nearestAltar(pos, TheologyMath.ALTAR_REACH).isEmpty()) {
+                    playRejectCue(serverLevel, pos);
                 }
             }
         }
@@ -1028,9 +1054,7 @@ public final class TheologyBlocks {
                     return InteractionResult.PASS;
                 }
                 if (wardBe.water() >= 16) {
-                    if (player instanceof ServerPlayer sp) {
-                        sp.sendOverlayMessage(failMsg("full"));
-                    }
+                    if (level instanceof ServerLevel sl) playRejectCue(sl, pos);
                     return InteractionResult.FAIL;
                 }
                 if (level instanceof ServerLevel serverLevel) {
@@ -1042,9 +1066,7 @@ public final class TheologyBlocks {
                         }
                     }
                     wardBe.setWater(wardBe.water() + 1);
-                    if (SanctumFieldSavedData.get(serverLevel).nearestAltar(pos, TheologyMath.ALTAR_REACH).isEmpty() && player instanceof ServerPlayer sp) {
-                        sp.sendOverlayMessage(failMsg("no_altar"));
-                    }
+                    // Ward stone activates automatically once an altar is within reach
                     player.swing(hand, true);
                     serverLevel.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8F, 1.1F);
                     serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.6F, 1.25F);
@@ -1060,6 +1082,28 @@ public final class TheologyBlocks {
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer sp
                     && level.getBlockEntity(pos) instanceof TheologyBlockEntities.WardStoneBlockEntity wardBe) {
+                if (sp.isShiftKeyDown()) {
+                    if (wardBe.water() <= 0) {
+                        playRejectCue(serverLevel, pos);
+                        return InteractionResult.CONSUME;
+                    }
+                    wardBe.setWater(wardBe.water() - 1);
+                    int repelled = 0;
+                    for (LivingEntity mob : serverLevel.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(12.0D), TheologyTags::isUndead)) {
+                        mob.hurtServer(serverLevel, serverLevel.damageSources().magic(), 6.0F);
+                        mob.igniteForSeconds(4);
+                        double dx = mob.getX() - (pos.getX() + 0.5D);
+                        double dz = mob.getZ() - (pos.getZ() + 0.5D);
+                        mob.knockback(0.9D, -dx, -dz);
+                        emitSacredParticles(serverLevel, mob.blockPosition(), 6, 3, 6);
+                        repelled++;
+                    }
+                    sp.sendOverlayMessage(Component.translatable("theology.earth_theology.ward.pulse", repelled, wardBe.water()).withStyle(ChatFormatting.AQUA));
+                    serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.3F);
+                    emitSacredParticles(serverLevel, pos, 12, 8, 12);
+                    sp.swing(InteractionHand.MAIN_HAND, true);
+                    return InteractionResult.SUCCESS;
+                }
                 sp.sendOverlayMessage(Component.translatable("theology.earth_theology.ward.status",
                         wardBe.water(), wardBe.active()
                                 ? Component.translatable("theology.earth_theology.ward.active")

@@ -64,9 +64,9 @@ public final class TheologyConsecrationJeiCategory implements IRecipeCategory<Co
         if (font.width(title) > 164) title = font.plainSubstrByWidth(title, 160) + "...";
         g.text(font, title, 4, 3, 0xFFFFD878);
         g.text(font, "->", 106, 23, 0xFF96E6FF);
-        String cost = ritual.sneakRequired()
-                ? ("Sneak + " + ritual.pietyCost() + " Piety")
-                : (ritual.pietyCost() + " Piety");
+        Component cost = ritual.sneakRequired()
+                ? Component.translatable("jei.earth_theology.cost.sneak", ritual.pietyCost())
+                : Component.translatable("jei.earth_theology.cost.normal", ritual.pietyCost());
         g.text(font, cost, 4, 46, 0xFFE6E6E6);
     }
 }

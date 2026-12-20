@@ -109,8 +109,8 @@ public final class TheologyStage5Compat {
         piety.addPiety(bonus.pietyDelta());
         player.setData(EarthTheology.PIETY.get(), piety);
         TheologyBlocks.emitSacredParticles(level, player.blockPosition(), 6, 4, 6);
-        player.sendSystemMessage(Component.translatable("theology.earth_theology.stage5.aether_resonance", bonus.pietyDelta())
-                .withStyle(ChatFormatting.AQUA), true);
+        player.sendOverlayMessage(Component.translatable("theology.earth_theology.stage5.aether_resonance", bonus.pietyDelta())
+                .withStyle(ChatFormatting.AQUA));
     }
 
     /**
@@ -152,8 +152,8 @@ public final class TheologyStage5Compat {
         level.playSound(null, altarPos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.75F, 1.25F);
         level.playSound(null, altarPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.85F, 1.15F);
         TheologyBlocks.emitSacredParticles(level, altarPos, 14, 10, 12);
-        player.sendSystemMessage(Component.translatable("theology.earth_theology.stage5.reconcile_rite")
-                .withStyle(ChatFormatting.GOLD), true);
+        player.sendOverlayMessage(Component.translatable("theology.earth_theology.stage5.reconcile_rite")
+                .withStyle(ChatFormatting.GOLD));
         return true;
     }
 }

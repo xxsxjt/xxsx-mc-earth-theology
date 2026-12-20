@@ -111,12 +111,11 @@ public final class AbyssalBossLoop {
             level.sendParticles(ParticleTypes.SPLASH, victim.getX(), victim.getY() + 1.0D, victim.getZ(), 24, 0.6D, 0.6D, 0.6D, 0.15D);
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, victim.getX(), victim.getY() + 1.0D, victim.getZ(), 14, 0.4D, 0.5D, 0.4D, 0.04D);
             if (attacker != null) {
-                attacker.sendSystemMessage(Component.translatable("theology.earth_theology.boss.tide_armor_broken")
-                        .withStyle(ChatFormatting.AQUA), true);
+                attacker.sendOverlayMessage(Component.translatable("theology.earth_theology.boss.tide_armor_broken")
+                        .withStyle(ChatFormatting.AQUA));
             }
         } else if (result.resistedByArmor() && attacker != null && victim.tickCount % 20 < 4) {
-            attacker.sendSystemMessage(Component.translatable("theology.earth_theology.boss.tide_armor_hint")
-                    .withStyle(ChatFormatting.GOLD), true);
+            level.playSound(null, victim.blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.HOSTILE, 0.7F, 0.85F);
         }
         return result.damage();
     }
@@ -143,8 +142,7 @@ public final class AbyssalBossLoop {
             }
             PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
             if (piety.value() < CHALICE_PIETY_COST) {
-                sp.sendSystemMessage(Component.translatable("theology.earth_theology.chalice.need_piety", CHALICE_PIETY_COST)
-                        .withStyle(ChatFormatting.RED), true);
+                TheologyBlocks.playRejectCue(sl, sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             piety.addPiety(-CHALICE_PIETY_COST);
@@ -160,8 +158,8 @@ public final class AbyssalBossLoop {
             sp.getCooldowns().addCooldown(stack, 300);
             sl.playSound(null, sp.blockPosition(), SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 0.9F, 1.15F);
             sl.sendParticles(ParticleTypes.NAUTILUS, sp.getX(), sp.getY() + 1.2D, sp.getZ(), 20, 0.8D, 0.6D, 0.8D, 0.08D);
-            sp.sendSystemMessage(Component.translatable("theology.earth_theology.chalice.activated")
-                    .withStyle(ChatFormatting.AQUA), true);
+            sp.sendOverlayMessage(Component.translatable("theology.earth_theology.chalice.activated")
+                    .withStyle(ChatFormatting.AQUA));
             return InteractionResult.SUCCESS;
         }
 

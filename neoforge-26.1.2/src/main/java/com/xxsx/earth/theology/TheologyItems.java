@@ -193,7 +193,7 @@ public final class TheologyItems {
                 return InteractionResult.SUCCESS;
             }
             if (player.getCooldowns().isOnCooldown(stack)) {
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("cooldown"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             if (target instanceof Villager || target instanceof Player || (target instanceof TamableAnimal ta && ta.isTame())) {
@@ -229,7 +229,7 @@ public final class TheologyItems {
             }
             if (player.getCooldowns().isOnCooldown(stack)) {
                 if (player instanceof ServerPlayer sp) {
-                    sp.sendOverlayMessage(TheologyBlocks.failMsg("cooldown"));
+                    TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 }
                 return InteractionResult.FAIL;
             }
@@ -291,16 +291,16 @@ public final class TheologyItems {
                 }
                 case HEALING -> {
                     if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_HEALING_PRAYER)) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("lore_locked"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (sanctum < 20) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("sanctum_low"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     Grade bestGrade = consumeBestHolyWater(player);
                     if (bestGrade == null) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("no_holy_water"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     LivingEntity target = findHealTarget(level, player);
@@ -313,25 +313,25 @@ public final class TheologyItems {
                 }
                 case REVELATION -> {
                     if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_REVELATION)) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("lore_locked"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (!level.isDarkOutside()) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("needs_night"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (sanctum < 30) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("sanctum_low"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     PietyAttachment piety = player.getData(EarthTheology.PIETY.get());
                     long today = TheologyMath.gameDay(level.getDefaultClockTime());
                     if (piety.lastRevelationDay() == today) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("already_revealed"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (!consumeItemCount(player, EarthTheology.INCENSE.get(), 2)) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("no_incense"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean("active_prayer", true));
@@ -339,34 +339,34 @@ public final class TheologyItems {
                 }
                 case MIRACLE -> {
                     if (!LoreApi.knows(player, TheologyLoreIntegration.NODE_MIRACLES)) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("lore_locked"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (!level.isThundering()) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("needs_thunder"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (nearAltar.isEmpty() || !nearAltar.get().temple()) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("not_temple"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (sanctum < 60) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("sanctum_low"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     BlockPos altarPos = nearAltar.get().pos();
                     if (!hasReliquaryWithRelic(level, altarPos)) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("no_relic"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     PietyAttachment piety = player.getData(EarthTheology.PIETY.get());
                     long today = TheologyMath.gameDay(level.getDefaultClockTime());
                     if (today - piety.lastMiracleDay() < TheologyMath.MIRACLE_INTERVAL_DAYS) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("too_soon"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     if (countItems(player, EarthTheology.HOLY_WATER.get()) < 4 || countItems(player, EarthTheology.INCENSE.get()) < 4) {
-                        player.sendOverlayMessage(TheologyBlocks.failMsg("missing_materials"));
+                        TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                         return false;
                     }
                     consumeItemCount(player, EarthTheology.HOLY_WATER.get(), 4);
@@ -407,7 +407,7 @@ public final class TheologyItems {
                 CustomData cd = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
                 if (cd.copyTag().getBooleanOr("active_prayer", false)) {
                     CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean("active_prayer", false));
-                    player.sendOverlayMessage(TheologyBlocks.failMsg("interrupted"));
+                    TheologyBlocks.playRejectCue((ServerLevel) player.level(), player.blockPosition());
                 }
             }
             return false;
@@ -492,7 +492,7 @@ public final class TheologyItems {
                     if (level.getRandom().nextDouble() >= chance) {
                         piety.addPiety(-5);
                         player.setData(EarthTheology.PIETY.get(), piety);
-                        player.sendSystemMessage(Component.translatable("theology.earth_theology.miracle.failed").withStyle(ChatFormatting.RED));
+                        player.sendOverlayMessage(Component.translatable("theology.earth_theology.miracle.failed").withStyle(ChatFormatting.RED));
                         return;
                     }
                     player.setData(EarthTheology.PIETY.get(), piety);
@@ -684,7 +684,7 @@ public final class TheologyItems {
             }
             String dir = nearest == null ? "-" : compassDirection(player.blockPosition(), nearest);
             int dist = nearest == null ? 0 : (int) Math.round(Math.sqrt(nearestDistSq));
-            player.sendSystemMessage(Component.translatable("theology.earth_theology.revelation.report", count, dir, dist).withStyle(ChatFormatting.AQUA));
+            player.sendOverlayMessage(Component.translatable("theology.earth_theology.revelation.report", count, dir, dist).withStyle(ChatFormatting.AQUA));
         }
 
         private static String compassDirection(BlockPos from, BlockPos to) {
@@ -856,7 +856,7 @@ public final class TheologyItems {
                 int phase = TheologyMath.moonPhase(dayTime);
                 boolean feast = TheologyMath.isFeastDay(dayTime);
                 int until = TheologyMath.daysUntilNextFeast(dayTime);
-                sp.sendSystemMessage(Component.translatable(
+                sp.sendOverlayMessage(Component.translatable(
                         "theology.earth_theology.calendar.report",
                         phase,
                         Component.translatable(feast ? "theology.earth_theology.calendar.feast_yes" : "theology.earth_theology.calendar.feast_no"),
@@ -1047,7 +1047,7 @@ public final class TheologyItems {
             if (startOpt.get().equals(clicked)) {
                 List<String> stamps = getStamps(stack);
                 if (stamps.size() < TheologyMath.PILGRIM_STAMPS) {
-                    sp.sendOverlayMessage(TheologyBlocks.failMsg("not_enough_stamps"));
+                    TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                     return InteractionResult.FAIL;
                 }
                 ItemStack relic = RelicItem.create(sp.getScoreboardName(), stamps.size());
@@ -1106,29 +1106,29 @@ public final class TheologyItems {
                     TheologyBlocks.emitSacredParticles(serverLevel, sp.blockPosition(), 16, 10, 12);
                     return InteractionResult.SUCCESS;
                 }
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("not_started"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             BlockPos start = startOpt.get();
             BlockPos cur = sp.blockPosition();
             if (!TheologyMath.meetsPilgrimDistance(start.getX(), start.getZ(), cur.getX(), cur.getZ())) {
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("too_close"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             StructureStart structureStart = serverLevel.structureManager().getStructureWithPieceAt(cur, TheologyTags.PILGRIMAGE_SITES);
             if (!structureStart.isValid()) {
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("not_in_site"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             var structReg = serverLevel.registryAccess().lookupOrThrow(Registries.STRUCTURE);
             Identifier structId = structReg.getKey(structureStart.getStructure());
             if (structId == null) {
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("not_in_site"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             List<String> stamps = new ArrayList<>(getStamps(stack));
             if (stamps.contains(structId.toString())) {
-                sp.sendOverlayMessage(TheologyBlocks.failMsg("already_stamped"));
+                TheologyBlocks.playRejectCue((ServerLevel) sp.level(), sp.blockPosition());
                 return InteractionResult.FAIL;
             }
             if (stamps.size() < 8) {

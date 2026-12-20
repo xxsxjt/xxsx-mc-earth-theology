@@ -26,3 +26,4 @@ output/
 local/
 *.local.*
 neoforge-26.1.2/gradle.properties
+neoforge-26.1.2/libs/

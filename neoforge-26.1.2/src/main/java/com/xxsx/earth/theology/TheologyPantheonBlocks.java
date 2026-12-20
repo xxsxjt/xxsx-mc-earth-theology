@@ -43,8 +43,7 @@ public final class TheologyPantheonBlocks {
                                          ItemStack offering, int pietyCost, Item relic, String msgKey) {
         PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
         if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), pietyCost)) {
-            sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", pietyCost, piety.value())
-                    .withStyle(ChatFormatting.RED));
+            TheologyBlocks.playRejectCue(sl, pos);
             return false;
         }
         piety.addPiety(-pietyCost);
@@ -166,8 +165,7 @@ public final class TheologyPantheonBlocks {
                     sp.sendOverlayMessage(Component.translatable("message.earth_theology.brazier_trial_summoned")
                             .withStyle(ChatFormatting.DARK_AQUA));
                 } else {
-                    sp.sendOverlayMessage(Component.translatable("message.earth_theology.brazier_needs_water_or_ready")
-                            .withStyle(ChatFormatting.YELLOW));
+                    TheologyBlocks.playRejectCue(sl, pos);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -181,8 +179,7 @@ public final class TheologyPantheonBlocks {
             }
             PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
             if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), PULSE_PIETY_COST)) {
-                sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", PULSE_PIETY_COST, piety.value())
-                        .withStyle(ChatFormatting.RED));
+                TheologyBlocks.playRejectCue(sl, pos);
                 return InteractionResult.CONSUME;
             }
             piety.addPiety(-PULSE_PIETY_COST);
@@ -242,8 +239,7 @@ public final class TheologyPantheonBlocks {
             }
             PietyAttachment piety = sp.getData(EarthTheology.PIETY.get());
             if (!AbyssalBossLoop.canConsecrateRelic(piety.value(), PULSE_PIETY_COST)) {
-                sp.sendOverlayMessage(Component.translatable("message.earth_theology.consecrate_need_piety", PULSE_PIETY_COST, piety.value())
-                        .withStyle(ChatFormatting.RED));
+                TheologyBlocks.playRejectCue(sl, pos);
                 return InteractionResult.CONSUME;
             }
             piety.addPiety(-PULSE_PIETY_COST);
